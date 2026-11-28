@@ -15,7 +15,7 @@ A static site: three pages, one stylesheet and a folder of graphics. No build st
 ## Before you publish
 
 1. **Checkout link.** Search all three pages for `#CHECKOUT-LINK` and replace it with your real checkout address. It appears once per page, in the yellow buy section. Every other "Buy the tag" button scrolls to that section.
-2. **Contact email.** In `index.html`, replace `hello@example.com` and the placeholder text beside it with your real address.
+2. **Contact email.** Set to `support@disctrace.ca` in the Contact section of `index.html`. To change it, edit the address in both places on that line (the `mailto:` link and the visible text).
 3. **Placeholders.** Search for `Placeholder:` to find every spot that needs a real fact (specs, shipping, returns, supported phones, net and space, your story). Each one shows on the page as a dashed yellow tag. Replace the whole `<span class="ph">…</span>` with your text.
 
 ## Swapping graphics for photos

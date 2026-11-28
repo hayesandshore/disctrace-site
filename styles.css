@@ -457,6 +457,7 @@ p { max-width: 34em; text-wrap: pretty; }
   line-height: .9;
 }
 .price small { font-size: .3em; font-weight: 700; letter-spacing: .04em; }
+.price-alt { margin-top: -1rem; max-width: none; font-size: 1.25rem; font-weight: 700; }
 
 /* ---------- Questions ---------- */
 
@@ -491,7 +492,15 @@ p { max-width: 34em; text-wrap: pretty; }
 
 /* ---------- Contact and footer ---------- */
 
-.contact-link { display: inline-block; text-decoration: none; }
+.contact-link {
+  display: inline-block;
+  color: var(--yellow);
+  font-size: clamp(1.375rem, 4.5vw, 2rem);
+  font-weight: 800;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-link:hover { text-decoration: underline; text-underline-offset: .18em; }
 .contact-link .ph { font-size: 1.0625rem; padding: .5em .9em; }
 
 .site-footer {
