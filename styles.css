@@ -521,6 +521,50 @@ p { max-width: 34em; text-wrap: pretty; }
 .footer-nav a:hover { color: var(--yellow); }
 .footer-note { width: 100%; max-width: none; padding-top: 1.25rem; border-top: 1px solid rgba(238, 241, 243, .14); }
 
+/* ---------- Founders page ---------- */
+
+/* Dashed box that marks where a photo goes: search the files for "Placeholder:" to find them all */
+.photo-ph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 1rem;
+  border: 2px dashed #A77F00;
+  border-radius: var(--radius);
+  background: #FFF3C4;
+  color: var(--steel);
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.founders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.founder {
+  display: grid;
+  gap: .75rem;
+  align-content: start;
+  justify-items: start;
+  padding: 1.5rem;
+  background: var(--steel-soft);
+  border-radius: var(--radius);
+}
+.founder .photo-ph { max-width: 220px; aspect-ratio: 1; margin-bottom: .5rem; }
+.founder h3 { color: var(--cool); font-size: 1.375rem; }
+.founder .founder-role {
+  color: var(--yellow);
+  font-size: .8125rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 900px) {
@@ -532,7 +576,7 @@ p { max-width: 34em; text-wrap: pretty; }
   .hero-grid, .split, .duo, .buy-grid { grid-template-columns: minmax(0, 1fr); }
   .split--flip .split-art { order: 0; }
   .hero-art { max-width: 520px; }
-  .steps, .cards { grid-template-columns: minmax(0, 1fr); }
+  .steps, .cards, .founders { grid-template-columns: minmax(0, 1fr); }
   .faq .answer { padding-right: 0; }
 }
 
