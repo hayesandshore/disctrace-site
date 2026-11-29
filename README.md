@@ -1,6 +1,6 @@
 # DiscTrace website
 
-A static site: three pages, one stylesheet and a folder of graphics. No build step and no JavaScript.
+A static site: four pages, one stylesheet and a folder of graphics. No build step and no JavaScript.
 
 ## Files
 
@@ -9,14 +9,15 @@ A static site: three pages, one stylesheet and a folder of graphics. No build st
 | `index.html` | Homepage |
 | `smart-tag.html` | Smart tag details |
 | `simulator.html` | Simulator details |
+| `founders.html` | Who is building DiscTrace and why |
 | `styles.css` | Colours, type and layout for every page |
 | `assets/` | Logo, favicon and illustrations (all SVG) |
 
 ## Before you publish
 
-1. **Checkout link.** Search all three pages for `#CHECKOUT-LINK` and replace it with your real checkout address. It appears once per page, in the yellow buy section. Every other "Buy the tag" button scrolls to that section.
+1. **Checkout link.** Search all four pages for `#CHECKOUT-LINK` and replace it with your real checkout address. It appears once per page, in the yellow buy section. Every other "Buy the tag" button scrolls to that section.
 2. **Contact email.** Set to `support@disctrace.ca` in the Contact section of `index.html`. To change it, edit the address in both places on that line (the `mailto:` link and the visible text).
-3. **Placeholders.** Search for `Placeholder:` to find every spot that needs a real fact (specs, shipping, returns, supported phones, net and space, your story). Each one shows on the page as a dashed yellow tag. Replace the whole `<span class="ph">…</span>` with your text.
+3. **Placeholders.** Search for `Placeholder:` to find every spot that needs a real fact (specs, shipping, returns, supported phones, net and space, your story and founder bios). Each one shows on the page as a dashed yellow tag. Replace the whole `<span class="ph">…</span>` with your text. On `founders.html` the larger dashed boxes mark where photos go: replace each `<div class="photo-ph">…</div>` with an `<img>` tag.
 
 ## Swapping graphics for photos
 
