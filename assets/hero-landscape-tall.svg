@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+  <!-- Tall version of hero-landscape.svg for phones. The disc and the basket sit in the top third, above the words. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB9C2"/><stop offset=".55" stop-color="#CFDAD3"/><stop offset="1" stop-color="#EADFC4"/></linearGradient>
+  </defs>
+  <rect width="900" height="1600" fill="#16261D"/>
+  <rect width="900" height="520" fill="url(#sky)"/>
+  <circle cx="712" cy="222" r="56" fill="#F6EBC9"/>
+  <path d="M0 300L110 220L200 270L330 170L450 260L560 200L680 280L790 210L900 262V700H0Z" fill="#8FA8A6"/>
+  <path d="M0 340L100 292L220 330L360 270L520 326L650 286L790 336L900 300V700H0Z" fill="#6E8C86"/>
+  <path d="M0 400C150 360 320 372 470 392C640 414 780 380 900 392V800H0Z" fill="#48685A"/>
+  <path d="M84 321.8L104.2 356.9H93.5L111 392H57L74.5 356.9H63.8Z" fill="#2D4A3A"/><rect x="81" y="392" width="5.9" height="9.4" fill="#2D4A3A"/><path d="M140 336.6L154.2 361.3H146.7L159 386H121L133.3 361.3H125.8Z" fill="#2D4A3A"/><rect x="137.9" y="386" width="4.2" height="6.6" fill="#2D4A3A"/><path d="M196 324.2L213.2 354.1H204.1L219 384H173L187.9 354.1H178.8Z" fill="#2D4A3A"/><rect x="193.5" y="384" width="5.1" height="8" fill="#2D4A3A"/><path d="M452 364.4L460.2 378.7H455.9L463 393H441L448.1 378.7H443.8Z" fill="#2D4A3A"/><rect x="450.8" y="393" width="2.4" height="3.8" fill="#2D4A3A"/><path d="M486 373.6L492.8 385.3H489.1L495 397H477L482.9 385.3H479.2Z" fill="#2D4A3A"/><rect x="485" y="397" width="2" height="3.1" fill="#2D4A3A"/><path d="M724 343.4L739.8 370.7H731.4L745 398H703L716.6 370.7H708.2Z" fill="#2D4A3A"/><rect x="721.7" y="398" width="4.6" height="7.3" fill="#2D4A3A"/><path d="M784 316.6L805.8 354.3H794.1L813 392H755L773.9 354.3H762.2Z" fill="#2D4A3A"/><rect x="780.8" y="392" width="6.4" height="10.1" fill="#2D4A3A"/><path d="M846 342L861 368H853L866 394H826L839 368H831Z" fill="#2D4A3A"/><rect x="843.8" y="394" width="4.4" height="7" fill="#2D4A3A"/>
+  <path d="M0 520C200 470 430 480 620 505C740 520 830 500 900 506V1000H0Z" fill="#2D4A3A"/>
+  <path d="M0 660C240 620 560 628 900 654V1600H0Z" fill="#203629"/>
+  <path d="M46 538.8L92.5 619.4H67.7L108 700H-16L24.3 619.4H-0.5Z" fill="#16261D"/><rect x="39.2" y="700" width="13.6" height="21.7" fill="#16261D"/><path d="M150 645.6L183 702.8H165.4L194 760H106L134.6 702.8H117Z" fill="#16261D"/><rect x="145.2" y="760" width="9.7" height="15.4" fill="#16261D"/><path d="M858 498L910.5 589H882.5L928 680H788L833.5 589H805.5Z" fill="#16261D"/><rect x="850.3" y="680" width="15.4" height="24.5" fill="#16261D"/><path d="M760 625.2L796 687.6H776.8L808 750H712L743.2 687.6H724Z" fill="#16261D"/><rect x="754.7" y="750" width="10.6" height="16.8" fill="#16261D"/>
+  <path d="M0 880C300 850 620 856 900 876V1600H0Z" fill="#16261D"/>
+  <g transform="translate(590 410) scale(1.5) translate(-1130 -690)" fill="none" stroke="#F4F5F2" stroke-width="2.1" stroke-linecap="round"><path d="M1130 690V600"/><path d="M1104.5 600H1155.5"/><path d="M1107.5 600L1122.5 642.0M1152.5 600L1137.5 642.0M1122.5 600V642.0M1137.5 600V642.0"/><path d="M1101.5 639.0H1158.5L1152.5 657.0H1107.5Z"/></g>
+  <path d="M240 440C250 330 430 230 585 292" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 18" stroke-linecap="round"/>
+  <g transform="rotate(-24 321 322)"><ellipse cx="321" cy="328" rx="69" ry="19.5" fill="#16261D"/><ellipse cx="321" cy="322" rx="69" ry="19.5" fill="#F4F5F2"/><ellipse cx="321" cy="322" rx="16.5" ry="5.1" fill="#FFC629"/></g>
+</svg>

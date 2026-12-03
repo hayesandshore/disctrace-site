@@ -56,6 +56,8 @@ a:hover { color: var(--ink); }
 .kicker { margin-bottom: .75rem; font-family: var(--sans); font-weight: 800; font-size: .9375rem; color: var(--river); }
 .section--forest .kicker { color: var(--tag); }
 .more { font-family: var(--sans); font-weight: 800; font-size: .9375rem; }
+/* Small text links get a taller box, so they are easy to tap on a phone */
+.more, .crumbs a, .toc a, .footer-cols a { display: inline-block; padding-block: .25rem; }
 .stack > * + * { margin-top: 1rem; }
 .duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .art-note { margin-top: .5rem; font-family: var(--sans); font-size: .8125rem; color: var(--muted); }
@@ -83,7 +85,8 @@ a:hover { color: var(--ink); }
 .btn--dark:hover { background: var(--forest); color: #fff; }
 .btn--line { padding: .55rem 1rem; border-color: currentColor; color: inherit; }
 .btn--line:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
-.site-header--over .btn--line:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.site-header--over .btn--line:hover, .hero .btn--line:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.cta-row .btn--line { padding: .9rem 1.5rem; }
 
 /* ---------- Picture hero (home and simulator) ---------- */
 
@@ -97,6 +100,7 @@ a:hover { color: var(--ink); }
 .hero-copy .lead { max-width: 34rem; margin-top: 1.25rem; }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 1.75rem; }
 .status-note { font-family: var(--sans); font-weight: 700; font-size: .9375rem; }
+.cta-row + .status-note { margin-top: 1rem; }
 
 /* ---------- Trail: numbered steps along a dashed path ---------- */
 
@@ -141,6 +145,8 @@ a:hover { color: var(--ink); }
 .price small { font-size: 1.5rem; letter-spacing: 0; }
 .price-alt { margin: .25rem 0 1rem; font-size: 1.125rem; }
 .price-card .btn { margin-top: 1.5rem; }
+.notify-note { margin-top: .75rem; font-family: var(--sans); font-size: .875rem; line-height: 1.45; color: var(--muted); }
+.price-card .more { margin-top: .75rem; }
 
 /* ---------- Questions ---------- */
 
@@ -177,7 +183,7 @@ a:hover { color: var(--ink); }
 .facts dt { font-weight: 800; }
 .facts dd { margin: 0; text-align: right; }
 .toc { margin: 2rem 0 0; padding: 0; list-style: none; font-family: var(--sans); font-weight: 700; font-size: .9375rem; }
-.toc li + li { margin-top: .4rem; }
+.toc li + li { margin-top: 0; }
 .swap-art { margin-top: 2.5rem; background: var(--stone); }
 .phone-art { margin: 0 auto; max-width: 300px; }
 .specs { width: 100%; margin-top: 1.5rem; border-collapse: collapse; font-family: var(--sans); font-size: 1rem; }
@@ -216,7 +222,7 @@ a:hover { color: var(--ink); }
 .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, .2); }
 .footer-cols h2 { margin-bottom: .75rem; font-size: .9375rem; font-weight: 800; letter-spacing: 0; color: #fff; }
 .footer-cols ul { margin: 0; padding: 0; list-style: none; }
-.footer-cols li + li { margin-top: .4rem; }
+.footer-cols li + li { margin-top: 0; }
 .footer-note { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 2.5rem; }
 .site-footer .logo { color: #fff; }
 
@@ -230,6 +236,10 @@ a:hover { color: var(--ink); }
 @media (max-width: 720px) {
   .site-header--over { position: static; background: var(--forest); }
   .hero-copy { padding-block: 5rem 3rem; }
+  /* Home page on a phone: the tall picture is pinned to the top, and the words start below the disc and the basket */
+  .hero--home .hero-img { object-position: center top; }
+  .hero--home .hero-copy { padding-top: max(15rem, 50vw); }
+  .hero--home::after { background: linear-gradient(to top, rgba(22, 38, 29, .9) 0%, rgba(22, 38, 29, .55) 45%, rgba(22, 38, 29, 0) 66%); }
   .trail { grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-left: 1.4rem; border-top: 0; border-left: 3px dashed var(--moss); }
   .trail li { padding: 0 0 0 2.25rem; }
   .trail-mark { top: -.3rem; left: -1.45rem; }

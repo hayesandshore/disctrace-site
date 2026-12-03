@@ -10,8 +10,17 @@
   <meta property="og:title" content="DiscTrace | The smart tag for disc golf">
   <meta property="og:description" content="A removable disc golf sensor, in development. A prototype is being tested. Orders are not open.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://disctrace.ca/">
+  <!-- SHARE IMAGE: the picture shown when a link to the site is pasted into a chat or a post -->
+  <meta property="og:image" content="https://disctrace.ca/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An illustration of a disc with the yellow DiscTrace tag flying toward a basket on a wooded fairway.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#203629">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -30,7 +39,9 @@
       <nav class="nav" aria-label="Main">
         <a href="smart-tag.html">Smart tag</a>
         <a href="simulator.html">Simulator</a>
+        <!-- FOUNDERS LINK: hidden until founders.html is filled in (see README). To show it, delete this line and the "End of hidden link" line.
         <a href="founders.html">Founders</a>
+        End of hidden link -->
       </nav>
       <a class="btn btn--line" href="smart-tag.html#status">See prototype</a>
     </div>
@@ -38,16 +49,22 @@
 
   <main id="main">
 
-    <!-- Welcome. To use a photo, change the src on the hero-img line (see README) -->
-    <section class="hero">
-      <img class="hero-img" src="assets/hero-landscape.svg" width="1600" height="900" alt="An illustration of a wooded disc golf fairway at dawn. A disc with the yellow DiscTrace tag flies along a dotted path toward a basket.">
+    <!-- Welcome. To use a photo, change the src on the hero-img line, and the srcset on the line above it for phones (see README) -->
+    <section class="hero hero--home">
+      <picture>
+        <!-- Phones get the tall picture, so the disc and the basket stay in view above the words -->
+        <source media="(max-width: 720px)" srcset="assets/hero-landscape-tall.svg" width="900" height="1600">
+        <img class="hero-img" src="assets/hero-landscape.svg" width="1600" height="900" alt="An illustration of a wooded disc golf fairway at dawn. A disc with the yellow DiscTrace tag flies along a dotted path toward a basket.">
+      </picture>
       <div class="wrap hero-copy">
-        <h1>Know your throw. Then go play.</h1>
+        <h1>See your throw. Then go play.</h1>
         <p class="lead">A removable disc golf sensor, in development. We are building it to measure your throws and show you what to work on.</p>
         <div class="cta-row">
-          <a class="btn btn--light" href="smart-tag.html#status">See prototype details</a>
-          <p class="status-note">In development. Orders are not open.</p>
+          <!-- NOTIFY BUTTON: opens a pre-filled email to you. To use a signup form instead, see "Signup" in the README -->
+          <a class="btn btn--light" href="mailto:support@disctrace.ca?subject=Tell%20me%20when%20orders%20open&amp;body=Please%20email%20me%20when%20DiscTrace%20orders%20open.">Tell me when orders open</a>
+          <a class="btn btn--line" href="smart-tag.html#status">See prototype details</a>
         </div>
+        <p class="status-note">In development. Orders are not open.</p>
       </div>
     </section>
 
@@ -165,7 +182,9 @@
         <div class="stack">
           <p class="lead">DiscTrace is a new disc golf technology company based in Canada.</p>
           <p>We are building one product: a smart tag that shows you what your throws are doing.</p>
+          <!-- FOUNDERS LINK: hidden until founders.html is filled in (see README). To show it, delete this line and the "End of hidden link" line.
           <a class="more" href="founders.html">Meet the founders</a>
+          End of hidden link -->
         </div>
       </div>
     </section>
@@ -190,7 +209,10 @@
             <p class="price">$89 <small>USD</small></p>
             <p class="price-alt">or $126.99 CAD</p>
             <p>A target, not a final price. Shipping, taxes and what is in the box will be confirmed before orders open.</p>
-            <a class="btn btn--dark" href="smart-tag.html#status">See prototype details</a>
+            <!-- NOTIFY BUTTON: opens a pre-filled email to you. To use a signup form instead, see "Signup" in the README -->
+            <a class="btn btn--dark" href="mailto:support@disctrace.ca?subject=Tell%20me%20when%20orders%20open&amp;body=Please%20email%20me%20when%20DiscTrace%20orders%20open.">Tell me when orders open</a>
+            <p class="notify-note">This opens an email to us. Send it, and we will write to you when orders open.</p>
+            <a class="more" href="smart-tag.html#status">See prototype details</a>
           </div>
         </div>
       </div>
@@ -205,6 +227,7 @@
             <summary>Can I buy it now?</summary>
             <div class="answer">
               <p>No. DiscTrace is in development and orders are not open.</p>
+              <p>If you would like to hear when they do, <a href="mailto:support@disctrace.ca?subject=Tell%20me%20when%20orders%20open&amp;body=Please%20email%20me%20when%20DiscTrace%20orders%20open.">send us this email</a> and we will write to you.</p>
             </div>
           </details>
           <details>
@@ -233,6 +256,8 @@
               <p>It is a concept and is not built yet. The idea is that you throw into a net and the app shows a projected flight on a virtual course.</p>
             </div>
           </details>
+          <!-- QUESTIONS WITHOUT ANSWERS YET: hidden so no placeholder shows on the live page.
+               To show one, replace its <span class="ph">…</span> with the real answer and move its <details> block above this comment.
           <details>
             <summary>Which phones does the app work on?</summary>
             <div class="answer">
@@ -263,6 +288,7 @@
               <p><span class="ph">Placeholder: return policy and warranty</span></p>
             </div>
           </details>
+          End of hidden questions -->
         </div>
       </div>
     </section>
@@ -283,7 +309,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="footer-big">Know your throw.</p>
+      <p class="footer-big">See your throw.</p>
       <div class="footer-cols">
         <div>
           <h2>The tag</h2>
@@ -303,7 +329,9 @@
         <div>
           <h2>DiscTrace</h2>
           <ul>
+            <!-- FOUNDERS LINK: hidden until founders.html is filled in (see README). To show it, delete this line and the "End of hidden link" line.
             <li><a href="founders.html">Founders</a></li>
+            End of hidden link -->
             <li><a href="index.html#questions">Questions</a></li>
             <li><a href="index.html#contact">Contact</a></li>
           </ul>
