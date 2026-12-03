@@ -10,80 +10,68 @@
   <meta property="og:title" content="The simulator plan | DiscTrace">
   <meta property="og:description" content="A concept, not built yet: throw into a net and see a projected flight on a virtual course.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#EEF1F3">
+  <meta name="theme-color" content="#203629">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header site-header--over">
     <div class="wrap header-row">
       <a class="logo" href="index.html" aria-label="DiscTrace home">
-        <img src="assets/logo-mark.svg" width="34" height="34" alt="">
-        <span class="logo-word">Disc<span>Trace</span></span>
+        <img src="assets/logo-mark-light.svg" width="34" height="34" alt="">
+        DiscTrace
       </a>
       <nav class="nav" aria-label="Main">
         <a href="smart-tag.html">Smart tag</a>
         <a href="simulator.html" aria-current="page">Simulator</a>
         <a href="founders.html">Founders</a>
       </nav>
-      <a class="btn btn--sm" href="smart-tag.html#status">See prototype</a>
+      <a class="btn btn--line" href="smart-tag.html#status">See prototype</a>
     </div>
   </header>
 
   <main id="main">
 
     <!-- Top of page -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1>The simulator <span class="hl">plan.</span></h1>
-          <p class="lead">A concept, not built yet. The idea: you throw into a net, and the app shows where that throw is projected to go on a virtual course.</p>
-          <div class="cta-row">
-            <a class="btn btn--lg" href="smart-tag.html#status">See prototype details</a>
-            <p class="status-note">In development. Orders are not open.</p>
-          </div>
-        </div>
-        <div class="hero-art">
-          <img src="assets/simulator.svg" width="720" height="460" alt="A concept drawing: a disc thrown into a net, and a simulated flight along a virtual hole on a phone screen.">
-          <p class="art-note">Concept drawing. The flight on the phone is simulated.</p>
+    <section class="hero hero--short">
+      <img class="hero-img" src="assets/simulator-winter.svg" width="1600" height="900" alt="A concept drawing: a disc thrown into a net in a snowy field at dusk, and a simulated flight along a virtual hole on a phone screen.">
+      <div class="wrap hero-copy">
+        <h1>The simulator plan.</h1>
+        <p class="lead">A concept, not built yet. The idea: you throw into a net, and the app shows where that throw is projected to go on a virtual course.</p>
+        <div class="cta-row">
+          <a class="btn btn--light" href="smart-tag.html#status">See prototype details</a>
+          <p class="status-note">In development. Orders are not open.</p>
         </div>
       </div>
     </section>
+    <div class="wrap"><p class="art-note">Concept drawing. The flight on the phone is simulated.</p></div>
 
     <!-- How it works -->
-    <section class="section section--ruled" id="how">
+    <section class="section" id="how">
       <div class="wrap">
         <div class="section-head">
-          <h2>How we plan for it to <span class="hl">work</span></h2>
-          <p class="lead">This is a plan, not instructions. We have not tested any net or room setup, so please do not throw indoors based on this page.</p>
+          <h2>How we plan for it to work</h2>
         </div>
-        <ol class="steps">
-          <li class="step">
-            <div class="step-top">
-              <span class="step-num">1</span>
-              <img src="assets/step-net.svg" width="120" height="120" alt="">
-            </div>
+        <p class="notice">This is a plan, not instructions. We have not tested any net or room setup, so please do not throw indoors based on this page.</p>
+        <ol class="trail">
+          <li>
+            <span class="trail-mark" aria-hidden="true">1</span>
             <h3>A net</h3>
             <p>You would throw into a net with the tag on your disc. We have not tested or chosen a net yet.</p>
           </li>
-          <li class="step">
-            <div class="step-top">
-              <span class="step-num">2</span>
-              <img src="assets/step-pick.svg" width="120" height="120" alt="">
-            </div>
+          <li>
+            <span class="trail-mark" aria-hidden="true">2</span>
             <h3>A virtual hole</h3>
             <p>You would choose a hole in the app.</p>
           </li>
-          <li class="step">
-            <div class="step-top">
-              <span class="step-num">3</span>
-              <img src="assets/step-throw.svg" width="120" height="120" alt="">
-            </div>
+          <li>
+            <span class="trail-mark" aria-hidden="true">3</span>
             <h3>A projected flight</h3>
             <p>The tag would read your release. The app would show a simulated flight from it. The disc itself stops at the net.</p>
           </li>
@@ -92,17 +80,17 @@
     </section>
 
     <!-- Courses -->
-    <section class="section section--dark" id="courses">
-      <div class="wrap split">
-        <div class="split-copy">
-          <h2>Which <span class="hl">courses</span></h2>
+    <section class="section section--white" id="courses">
+      <div class="wrap duo" style="align-items: center">
+        <div class="stack">
+          <h2>Which courses</h2>
           <p class="lead">We would like the simulator to use real courses.</p>
           <p>Which ones is not decided, so we are not promising any yet.</p>
         </div>
-        <div class="split-art">
-          <img src="assets/course-globe.svg" width="520" height="440" alt="A concept drawing of a globe dotted with course pins, with one course selected.">
-          <p class="art-note">Concept drawing. No courses are available yet.</p>
-        </div>
+        <figure class="map-art">
+          <img src="assets/course-map.svg" width="900" height="640" alt="A concept drawing of a contour map dotted with course pins, with one course selected.">
+          <figcaption class="art-note">Concept drawing. No courses are available yet.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -110,18 +98,18 @@
     <section class="section" id="need">
       <div class="wrap">
         <div class="section-head">
-          <h2>What you would <span class="hl">need</span></h2>
+          <h2>What you would need</h2>
         </div>
-        <ul class="cards">
-          <li class="card">
+        <ul class="gear">
+          <li>
             <h3>The smart tag</h3>
             <p>The same tag you would use outside.</p>
           </li>
-          <li class="card">
+          <li>
             <h3>The DiscTrace app</h3>
             <p>Planned and not built yet. Supported phones are not decided.</p>
           </li>
-          <li class="card">
+          <li>
             <h3>A net and some space</h3>
             <p>Not tested yet. We will publish tested net and clearance requirements before anyone is asked to try this.</p>
             <p>Whether a net is included is not decided.</p>
@@ -130,43 +118,39 @@
       </div>
     </section>
 
-    <!-- Real throws, real numbers -->
-    <section class="section section--dark" id="numbers">
+    <!-- Projected, not measured -->
+    <section class="section section--forest" id="numbers">
       <div class="wrap">
         <div class="section-head">
-          <h2>Projected, not <span class="hl">measured</span></h2>
+          <h2>Projected, not measured</h2>
           <p class="lead">Into a net, the disc stops after a few metres. Any distance or flight path the simulator shows would be a projection from your release, and labelled as simulated.</p>
         </div>
-        <ul class="metrics">
-          <li class="metric">
-            <img src="assets/metric-speed.svg" width="96" height="96" alt="">
-            <h3>Speed</h3>
+        <ul class="legend">
+          <li>
+            <h3><span class="dot" aria-hidden="true"></span>Speed</h3>
             <p>Estimated at release.</p>
           </li>
-          <li class="metric">
-            <img src="assets/metric-spin.svg" width="96" height="96" alt="">
-            <h3>Spin</h3>
+          <li>
+            <h3><span class="dot" aria-hidden="true"></span>Spin</h3>
             <p>Estimated at release.</p>
           </li>
-          <li class="metric">
-            <img src="assets/metric-angle.svg" width="96" height="96" alt="">
-            <h3>Release angle</h3>
+          <li>
+            <h3><span class="dot dot--planned" aria-hidden="true"></span>Release angle</h3>
             <p>Planned. Not measured yet.</p>
           </li>
-          <li class="metric">
-            <img src="assets/metric-distance.svg" width="96" height="96" alt="">
-            <h3>Distance</h3>
+          <li>
+            <h3><span class="dot dot--est" aria-hidden="true"></span>Distance</h3>
             <p>Projected, never measured.</p>
           </li>
         </ul>
-        <p class="section-foot"><a class="more" href="smart-tag.html">See the smart tag</a></p>
+        <p style="margin-top: 2.5rem"><a class="more" href="smart-tag.html">See the smart tag</a></p>
       </div>
     </section>
 
     <!-- Simulator questions -->
-    <section class="section" id="questions">
+    <section class="section section--white" id="questions">
       <div class="wrap duo">
-        <h2>Simulator <span class="hl">questions</span></h2>
+        <h2>Simulator questions</h2>
         <div class="faq">
           <details>
             <summary>Does the simulator cost extra?</summary>
@@ -205,25 +189,27 @@
     </section>
 
     <!-- Status and target price. PRE-LAUNCH: this becomes the buy section again when orders open (see README) -->
-    <section class="buy" id="buy">
-      <div class="wrap buy-grid">
-        <div class="buy-copy">
-          <h2>In development</h2>
-          <p class="lead">Orders are not open. Here is the plan, and where each part stands.</p>
-          <ul class="plan">
-            <li><strong>Smart tag</strong> <span>Prototype in testing</span></li>
-            <li><strong>Mobile app</strong> <span>Planned, not built yet</span></li>
-            <li><strong>AI coach</strong> <span>Planned, not built yet</span></li>
-            <li><strong>Simulator</strong> <span>Planned, not built yet</span></li>
-          </ul>
-          <p>Our plan is one price for all four, with nothing extra to pay for the app, the AI coach or the simulator. That can change before launch.</p>
-        </div>
-        <div class="buy-card">
-          <p class="price-label">Target price</p>
-          <p class="price">$89 <small>USD</small></p>
-          <p class="price-alt">or $126.99 CAD</p>
-          <p>A target, not a final price. Shipping, taxes and what is in the box will be confirmed before orders open.</p>
-          <a class="btn btn--lg btn--block" href="smart-tag.html#status">See prototype details</a>
+    <section class="section" id="buy">
+      <div class="wrap">
+        <div class="status-box">
+          <div>
+            <h2>Where it stands</h2>
+            <p class="lead">In development. Orders are not open. Here is the plan, and where each part stands.</p>
+            <ul class="plan">
+              <li><strong>Smart tag</strong> <span class="live">Prototype in testing</span></li>
+              <li><strong>Mobile app</strong> <span>Planned, not built yet</span></li>
+              <li><strong>AI coach</strong> <span>Planned, not built yet</span></li>
+              <li><strong>Simulator</strong> <span>Planned, not built yet</span></li>
+            </ul>
+            <p>Our plan is one price for all four, with nothing extra to pay for the app, the AI coach or the simulator. That can change before launch.</p>
+          </div>
+          <div class="price-card">
+            <p class="price-label">Target price</p>
+            <p class="price">$89 <small>USD</small></p>
+            <p class="price-alt">or $126.99 CAD</p>
+            <p>A target, not a final price. Shipping, taxes and what is in the box will be confirmed before orders open.</p>
+            <a class="btn btn--dark" href="smart-tag.html#status">See prototype details</a>
+          </div>
         </div>
       </div>
     </section>
@@ -231,19 +217,41 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <a class="logo" href="index.html" aria-label="DiscTrace home">
-        <img src="assets/logo-mark-light.svg" width="34" height="34" alt="">
-        <span class="logo-word">Disc<span>Trace</span></span>
-      </a>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="smart-tag.html">Smart tag</a>
-        <a href="simulator.html">Simulator</a>
-        <a href="founders.html">Founders</a>
-        <a href="index.html#questions">Questions</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-      <p class="footer-note">© 2026 DiscTrace. Based in Canada.</p>
+    <div class="wrap">
+      <p class="footer-big">Know your throw.</p>
+      <div class="footer-cols">
+        <div>
+          <h2>The tag</h2>
+          <ul>
+            <li><a href="smart-tag.html">Smart tag</a></li>
+            <li><a href="smart-tag.html#status">Where the prototype is today</a></li>
+            <li><a href="smart-tag.html#specs">Specs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Planned</h2>
+          <ul>
+            <li><a href="smart-tag.html#app">The app and AI coach</a></li>
+            <li><a href="simulator.html">The simulator plan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>DiscTrace</h2>
+          <ul>
+            <li><a href="founders.html">Founders</a></li>
+            <li><a href="index.html#questions">Questions</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">
+        <a class="logo" href="index.html" aria-label="DiscTrace home">
+          <img src="assets/logo-mark-light.svg" width="28" height="28" alt="">
+          DiscTrace
+        </a>
+        <p>In development. Orders are not open.</p>
+        <p>© 2026 DiscTrace. Based in Canada.</p>
+      </div>
     </div>
   </footer>
 </body>
