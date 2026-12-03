@@ -10,13 +10,14 @@
   <meta property="og:title" content="Founders | DiscTrace">
   <meta property="og:description" content="Who is building the DiscTrace smart tag, and why.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#EEF1F3">
+  <meta name="theme-color" content="#203629">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
@@ -24,38 +25,36 @@
     <div class="wrap header-row">
       <a class="logo" href="index.html" aria-label="DiscTrace home">
         <img src="assets/logo-mark.svg" width="34" height="34" alt="">
-        <span class="logo-word">Disc<span>Trace</span></span>
+        DiscTrace
       </a>
       <nav class="nav" aria-label="Main">
         <a href="smart-tag.html">Smart tag</a>
         <a href="simulator.html">Simulator</a>
         <a href="founders.html" aria-current="page">Founders</a>
       </nav>
-      <a class="btn btn--sm" href="smart-tag.html#status">See prototype</a>
+      <a class="btn btn--line" href="smart-tag.html#status">See prototype</a>
     </div>
   </header>
 
   <main id="main">
 
     <!-- Top of page -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1>Two people.<br>One <span class="hl">tag.</span></h1>
+    <section class="page-top">
+      <div class="wrap duo">
+        <div>
+          <h1>Two people. One tag.</h1>
           <p class="lead">DiscTrace is two founders in Canada building one product. Here is who we are and why we are making it.</p>
         </div>
-        <div class="hero-art">
-          <div class="photo-ph">Placeholder: photo of the two of you with the prototype</div>
-        </div>
+        <div class="photo-ph">Placeholder: photo of the two of you with the prototype</div>
       </div>
     </section>
 
-    <!-- 1. The story -->
-    <section class="section section--ruled" id="story">
+    <!-- 1. The story, written as a letter -->
+    <section class="section section--white" id="story">
       <div class="wrap duo">
-        <h2>Why we built <span class="hl">it</span></h2>
-        <div class="stack">
-          <p class="lead"><span class="ph">Placeholder: one or two sentences on the moment the idea started</span></p>
+        <h2>Why we built it</h2>
+        <div class="letter">
+          <p><span class="ph">Placeholder: one or two sentences on the moment the idea started</span></p>
           <p><span class="ph">Placeholder: what was missing from your own practice (what you could not see about your throws)</span></p>
           <p><span class="ph">Placeholder: what you tried first, and why it was not good enough</span></p>
           <p><span class="ph">Placeholder: why one tag that moves from disc to disc</span></p>
@@ -65,10 +64,10 @@
     </section>
 
     <!-- 2. The founders -->
-    <section class="section section--dark" id="founders">
+    <section class="section section--forest" id="founders">
       <div class="wrap">
         <div class="section-head">
-          <h2>The <span class="hl">founders</span></h2>
+          <h2>The founders</h2>
           <p class="lead">One of us builds the tag. One of us builds the app.</p>
         </div>
         <ul class="founders">
@@ -94,34 +93,41 @@
     <section class="section" id="now">
       <div class="wrap">
         <div class="section-head">
-          <h2>Where we are <span class="hl">now</span></h2>
+          <h2>Where we are now</h2>
           <p class="lead">DiscTrace is a new company. Here is what is built and what comes next.</p>
         </div>
-        <ul class="cards">
-          <li class="card">
+        <ul class="log">
+          <li>
             <h3>Built so far</h3>
-            <p>One working prototype that records a throw and estimates release speed and spin.</p>
-            <p>The phone app, the AI coach and the simulator are not built yet.</p>
-            <a class="more" href="smart-tag.html#status">See prototype details</a>
+            <div>
+              <p>One working prototype that records a throw and estimates release speed and spin.</p>
+              <p>The phone app, the AI coach and the simulator are not built yet.</p>
+              <a class="more" href="smart-tag.html#status">See prototype details</a>
+            </div>
           </li>
-          <li class="card">
+          <li>
             <h3>Working on now</h3>
-            <p><span class="ph">Placeholder: what you are building or testing this month</span></p>
+            <div>
+              <p><span class="ph">Placeholder: what you are building or testing this month</span></p>
+            </div>
           </li>
-          <li class="card">
+          <li>
             <h3>Before we ship</h3>
-            <p><span class="ph">Placeholder: what has to happen before the first tags go out, and roughly when</span></p>
+            <div>
+              <p><span class="ph">Placeholder: what has to happen before the first tags go out, and roughly when</span></p>
+            </div>
           </li>
         </ul>
       </div>
     </section>
 
     <!-- 4. Talk to the founders -->
-    <section class="section section--dark" id="talk">
+    <section class="section section--forest" id="talk">
       <div class="wrap duo">
-        <h2>Talk to <span class="hl">us</span></h2>
+        <h2>Talk to us</h2>
         <div class="stack">
           <p class="lead">Have a question for the people building the tag? Send us an email.</p>
+          <!-- CONTACT EMAIL: to change it, edit the address in both places on the next line -->
           <a class="contact-link" href="mailto:support@disctrace.ca">support@disctrace.ca</a>
           <p><span class="ph">Placeholder: social links, if you want them here</span></p>
         </div>
@@ -129,25 +135,27 @@
     </section>
 
     <!-- Status and target price. PRE-LAUNCH: this becomes the buy section again when orders open (see README) -->
-    <section class="buy" id="buy">
-      <div class="wrap buy-grid">
-        <div class="buy-copy">
-          <h2>In development</h2>
-          <p class="lead">Orders are not open. Here is the plan, and where each part stands.</p>
-          <ul class="plan">
-            <li><strong>Smart tag</strong> <span>Prototype in testing</span></li>
-            <li><strong>Mobile app</strong> <span>Planned, not built yet</span></li>
-            <li><strong>AI coach</strong> <span>Planned, not built yet</span></li>
-            <li><strong>Simulator</strong> <span>Planned, not built yet</span></li>
-          </ul>
-          <p>Our plan is one price for all four, with nothing extra to pay for the app, the AI coach or the simulator. That can change before launch.</p>
-        </div>
-        <div class="buy-card">
-          <p class="price-label">Target price</p>
-          <p class="price">$89 <small>USD</small></p>
-          <p class="price-alt">or $126.99 CAD</p>
-          <p>A target, not a final price. Shipping, taxes and what is in the box will be confirmed before orders open.</p>
-          <a class="btn btn--lg btn--block" href="smart-tag.html#status">See prototype details</a>
+    <section class="section" id="buy">
+      <div class="wrap">
+        <div class="status-box">
+          <div>
+            <h2>Where it stands</h2>
+            <p class="lead">In development. Orders are not open. Here is the plan, and where each part stands.</p>
+            <ul class="plan">
+              <li><strong>Smart tag</strong> <span class="live">Prototype in testing</span></li>
+              <li><strong>Mobile app</strong> <span>Planned, not built yet</span></li>
+              <li><strong>AI coach</strong> <span>Planned, not built yet</span></li>
+              <li><strong>Simulator</strong> <span>Planned, not built yet</span></li>
+            </ul>
+            <p>Our plan is one price for all four, with nothing extra to pay for the app, the AI coach or the simulator. That can change before launch.</p>
+          </div>
+          <div class="price-card">
+            <p class="price-label">Target price</p>
+            <p class="price">$89 <small>USD</small></p>
+            <p class="price-alt">or $126.99 CAD</p>
+            <p>A target, not a final price. Shipping, taxes and what is in the box will be confirmed before orders open.</p>
+            <a class="btn btn--dark" href="smart-tag.html#status">See prototype details</a>
+          </div>
         </div>
       </div>
     </section>
@@ -155,19 +163,41 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <a class="logo" href="index.html" aria-label="DiscTrace home">
-        <img src="assets/logo-mark-light.svg" width="34" height="34" alt="">
-        <span class="logo-word">Disc<span>Trace</span></span>
-      </a>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="smart-tag.html">Smart tag</a>
-        <a href="simulator.html">Simulator</a>
-        <a href="founders.html">Founders</a>
-        <a href="index.html#questions">Questions</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-      <p class="footer-note">© 2026 DiscTrace. Based in Canada.</p>
+    <div class="wrap">
+      <p class="footer-big">Know your throw.</p>
+      <div class="footer-cols">
+        <div>
+          <h2>The tag</h2>
+          <ul>
+            <li><a href="smart-tag.html">Smart tag</a></li>
+            <li><a href="smart-tag.html#status">Where the prototype is today</a></li>
+            <li><a href="smart-tag.html#specs">Specs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Planned</h2>
+          <ul>
+            <li><a href="smart-tag.html#app">The app and AI coach</a></li>
+            <li><a href="simulator.html">The simulator plan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>DiscTrace</h2>
+          <ul>
+            <li><a href="founders.html">Founders</a></li>
+            <li><a href="index.html#questions">Questions</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">
+        <a class="logo" href="index.html" aria-label="DiscTrace home">
+          <img src="assets/logo-mark-light.svg" width="28" height="28" alt="">
+          DiscTrace
+        </a>
+        <p>In development. Orders are not open.</p>
+        <p>© 2026 DiscTrace. Based in Canada.</p>
+      </div>
     </div>
   </footer>
 </body>

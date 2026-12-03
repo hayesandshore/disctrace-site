@@ -10,13 +10,14 @@
   <meta property="og:title" content="The smart tag | DiscTrace">
   <meta property="og:description" content="A removable disc golf sensor, in development. A prototype is being tested. Orders are not open.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#EEF1F3">
+  <meta name="theme-color" content="#203629">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
@@ -24,183 +25,205 @@
     <div class="wrap header-row">
       <a class="logo" href="index.html" aria-label="DiscTrace home">
         <img src="assets/logo-mark.svg" width="34" height="34" alt="">
-        <span class="logo-word">Disc<span>Trace</span></span>
+        DiscTrace
       </a>
       <nav class="nav" aria-label="Main">
         <a href="smart-tag.html" aria-current="page">Smart tag</a>
         <a href="simulator.html">Simulator</a>
         <a href="founders.html">Founders</a>
       </nav>
-      <a class="btn btn--sm" href="#status">See prototype</a>
+      <a class="btn btn--line" href="#status">See prototype</a>
     </div>
   </header>
 
   <main id="main">
 
-    <!-- Top of page -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1>One tag.<br>Disc to <span class="hl">disc.</span></h1>
+    <!-- Top of page: picture on the left, the facts on the right -->
+    <section class="section" style="padding-top: clamp(2rem, 5vw, 3.5rem)">
+      <div class="wrap pdp">
+        <figure class="pdp-art">
+          <img src="assets/tag-disc.svg" width="800" height="800" alt="An illustration of a disc seen from above, lying on the forest floor, with the yellow DiscTrace tag at its centre.">
+          <figcaption class="art-note">Illustration. The tag's final look is not set.</figcaption>
+        </figure>
+        <div>
+          <p class="crumbs"><a href="index.html">Home</a> / Smart tag</p>
+          <h1>One tag.<br>Disc to disc.</h1>
           <p class="lead">A removable disc golf sensor, in development. We are testing a prototype that estimates release speed and spin.</p>
           <p>Release angle is planned and not measured yet. Disc compatibility and final specifications are still being tested.</p>
-          <div class="cta-row">
-            <a class="btn btn--lg" href="#status">See prototype details</a>
-            <p class="status-note">In development. Orders are not open.</p>
-          </div>
-        </div>
-        <div class="hero-art">
-          <img src="assets/tag-disc.svg" width="560" height="524" alt="An illustration of a disc seen from above with the yellow DiscTrace tag at its centre.">
+          <dl class="facts">
+            <div><dt>Status</dt><dd>Prototype in testing</dd></div>
+            <div><dt>Orders</dt><dd>Not open</dd></div>
+            <div><dt>Target price</dt><dd>$89 USD ($126.99 CAD), not final</dd></div>
+          </dl>
+          <a class="btn btn--dark" href="#status">See prototype details</a>
+          <ul class="toc" aria-label="On this page">
+            <li><a href="#any-disc">Moves from disc to disc</a></li>
+            <li><a href="#measures">What it measures</a></li>
+            <li><a href="#app">The app, planned</a></li>
+            <li><a href="#specs">Tag specs</a></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Where the prototype is today: every "See prototype details" button on the site lands here -->
-    <section class="section section--ruled" id="status">
+    <!-- Where the prototype is today: every "See prototype details" button on the site lands here.
+         KEEP THIS TRUE: update the date and the three entries when the prototype, the testing or the app changes.
+         The Field notes section on index.html repeats it. -->
+    <section class="section section--white" id="status">
       <div class="wrap">
         <div class="section-head">
-          <h2>Where the prototype is <span class="hl">today</span></h2>
+          <p class="kicker">Field log</p>
+          <h2>Where the prototype is today</h2>
           <p class="lead">As of December 2026.</p>
         </div>
-        <ul class="cards">
-          <li class="card">
+        <ul class="log">
+          <li>
             <h3>Built so far</h3>
-            <p>One working prototype. It is a sensor that mounts on a disc and records a throw.</p>
+            <div>
+              <p>One working prototype. It is a sensor that mounts on a disc and records a throw.</p>
+            </div>
           </li>
-          <li class="card">
+          <li>
             <h3>Tested so far</h3>
-            <p>A small number of outdoor throws: backhand, forehand and overhead.</p>
-            <p>Testing is ongoing. The prototype does not catch every throw yet.</p>
+            <div>
+              <p>A small number of outdoor throws: backhand, forehand and overhead.</p>
+              <p>Testing is ongoing. The prototype does not catch every throw yet.</p>
+            </div>
           </li>
-          <li class="card">
+          <li>
             <h3>Not built yet</h3>
-            <p>The phone app, the AI coach and the simulator.</p>
-            <p>Today the prototype's numbers show on a test page.</p>
+            <div>
+              <p>The phone app, the AI coach and the simulator.</p>
+              <p>Today the prototype's numbers show on a test page.</p>
+            </div>
           </li>
         </ul>
       </div>
     </section>
 
     <!-- Moves from disc to disc -->
-    <section class="section section--ruled" id="any-disc">
+    <section class="section" id="any-disc">
       <div class="wrap">
         <div class="section-head">
-          <h2>Moves from disc to <span class="hl">disc</span></h2>
+          <h2>Moves from disc to disc</h2>
           <p class="lead">The tag is designed to come off one disc and go on the next.</p>
           <p>Which discs it fits is still being tested, so we are not promising any yet.</p>
           <p><span class="ph">Placeholder: how the tag attaches</span></p>
         </div>
-        <img src="assets/tag-swap.svg" width="720" height="262" alt="An illustration of one tag moving from a first disc to a second and a third.">
+        <img class="swap-art" src="assets/tag-swap.svg" width="1200" height="400" alt="An illustration of one tag on a disc, with dotted arrows to the empty centres of two other discs.">
       </div>
     </section>
 
     <!-- What it measures -->
-    <section class="section section--dark" id="measures">
+    <section class="section section--forest" id="measures">
       <div class="wrap">
         <div class="section-head">
-          <h2>What it <span class="hl">measures</span></h2>
+          <h2>What it measures</h2>
           <p class="lead">What the prototype estimates today, and what is still planned.</p>
         </div>
-        <ul class="metrics">
-          <li class="metric">
-            <img src="assets/metric-speed.svg" width="96" height="96" alt="">
-            <h3>Speed</h3>
+        <ul class="legend">
+          <li>
+            <h3><span class="dot" aria-hidden="true"></span>Speed</h3>
             <p>How fast the disc leaves your hand. The prototype estimates it.</p>
           </li>
-          <li class="metric">
-            <img src="assets/metric-spin.svg" width="96" height="96" alt="">
-            <h3>Spin</h3>
+          <li>
+            <h3><span class="dot" aria-hidden="true"></span>Spin</h3>
             <p>How fast the disc rotates. The prototype estimates it.</p>
           </li>
-          <li class="metric">
-            <img src="assets/metric-angle.svg" width="96" height="96" alt="">
-            <h3>Release angle</h3>
+          <li>
+            <h3><span class="dot dot--planned" aria-hidden="true"></span>Release angle</h3>
             <p>The angle of the disc as you let go. Planned. The prototype does not measure it yet.</p>
           </li>
-          <li class="metric">
-            <img src="assets/metric-distance.svg" width="96" height="96" alt="">
-            <h3>Distance</h3>
+          <li>
+            <h3><span class="dot dot--est" aria-hidden="true"></span>Distance</h3>
             <p>How far the throw goes. An estimate worked out from the throw, not a measurement.</p>
           </li>
         </ul>
+        <p class="legend-key">
+          <span><span class="dot" aria-hidden="true"></span>Estimated by the prototype</span>
+          <span><span class="dot dot--est" aria-hidden="true"></span>Worked out, not measured</span>
+          <span><span class="dot dot--planned" aria-hidden="true"></span>Planned</span>
+        </p>
       </div>
     </section>
 
     <!-- The app and AI coach -->
     <section class="section" id="app">
-      <div class="wrap split">
-        <div class="split-copy">
-          <h2>The app, <span class="hl">planned</span></h2>
+      <div class="wrap duo" style="align-items: center">
+        <div class="stack">
+          <h2>The app, planned</h2>
           <p class="lead">Planned: a DiscTrace app that shows your numbers after a throw, and an AI coach that suggests what to work on.</p>
           <p>Neither is built yet. Today the prototype's numbers show on a test page.</p>
         </div>
         <figure class="phone-art">
-          <img src="assets/app-stats.svg" width="340" height="660" alt="A concept drawing of the DiscTrace app: boxes for speed, spin, release angle and distance, a flight path and an AI coach card. Every number reads zero.">
+          <img src="assets/app-concept.svg" width="340" height="660" alt="A concept drawing of the DiscTrace app: boxes for speed, spin, release angle and distance, a flight path and an AI coach card. Every number reads zero.">
           <figcaption class="art-note">App concept. Not a real screen, and no real numbers.</figcaption>
         </figure>
       </div>
     </section>
 
     <!-- Specs: every value is a placeholder until real numbers are ready -->
-    <section class="section section--ruled" id="specs">
+    <section class="section section--white" id="specs">
       <div class="wrap duo">
-        <h2>Tag <span class="hl">specs</span></h2>
-        <div class="stack">
-        <p>The prototype is not the final design. Each specification will be filled in once it is tested.</p>
-        <table class="specs">
-          <tbody>
-            <tr><th scope="row">Weight</th><td><span class="ph">Placeholder: weight</span></td></tr>
-            <tr><th scope="row">Size</th><td><span class="ph">Placeholder: dimensions</span></td></tr>
-            <tr><th scope="row">Battery life</th><td><span class="ph">Placeholder: battery life</span></td></tr>
-            <tr><th scope="row">Charging</th><td><span class="ph">Placeholder: charging method and time</span></td></tr>
-            <tr><th scope="row">Water resistance</th><td><span class="ph">Placeholder: water resistance</span></td></tr>
-            <tr><th scope="row">How it attaches</th><td><span class="ph">Placeholder: attachment method</span></td></tr>
-            <tr><th scope="row">Phone connection</th><td><span class="ph">Placeholder: connection type</span></td></tr>
-            <tr><th scope="row">Supported phones</th><td><span class="ph">Placeholder: supported phones and versions</span></td></tr>
-            <tr><th scope="row">In the box</th><td><span class="ph">Placeholder: box contents</span></td></tr>
-            <tr><th scope="row">Warranty</th><td><span class="ph">Placeholder: warranty</span></td></tr>
-          </tbody>
-        </table>
+        <h2>Tag specs</h2>
+        <div>
+          <p>The prototype is not the final design. Each specification will be filled in once it is tested.</p>
+          <table class="specs">
+            <tbody>
+              <tr><th scope="row">Weight</th><td><span class="ph">Placeholder: weight</span></td></tr>
+              <tr><th scope="row">Size</th><td><span class="ph">Placeholder: dimensions</span></td></tr>
+              <tr><th scope="row">Battery life</th><td><span class="ph">Placeholder: battery life</span></td></tr>
+              <tr><th scope="row">Charging</th><td><span class="ph">Placeholder: charging method and time</span></td></tr>
+              <tr><th scope="row">Water resistance</th><td><span class="ph">Placeholder: water resistance</span></td></tr>
+              <tr><th scope="row">How it attaches</th><td><span class="ph">Placeholder: attachment method</span></td></tr>
+              <tr><th scope="row">Phone connection</th><td><span class="ph">Placeholder: connection type</span></td></tr>
+              <tr><th scope="row">Supported phones</th><td><span class="ph">Placeholder: supported phones and versions</span></td></tr>
+              <tr><th scope="row">In the box</th><td><span class="ph">Placeholder: box contents</span></td></tr>
+              <tr><th scope="row">Warranty</th><td><span class="ph">Placeholder: warranty</span></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
     <!-- Simulator -->
-    <section class="section section--dark" id="simulator">
-      <div class="wrap split split--flip">
-        <div class="split-copy">
-          <h2>A simulator, <span class="hl">planned</span></h2>
+    <section class="section section--forest" id="simulator">
+      <div class="wrap duo" style="align-items: center">
+        <div class="stack">
+          <h2>A simulator, planned</h2>
           <p class="lead">A concept: you throw into a net, and the app shows a projected flight on a virtual course.</p>
           <p>It has not been built or tested.</p>
           <a class="more" href="simulator.html">See the simulator plan</a>
         </div>
-        <div class="split-art">
-          <img src="assets/simulator.svg" width="720" height="460" alt="A concept drawing: a disc thrown into a net, and a simulated flight along a virtual hole on a phone screen.">
-          <p class="art-note">Concept drawing. The flight on the phone is simulated.</p>
-        </div>
+        <figure style="margin: 0">
+          <img src="assets/simulator-winter.svg" width="1600" height="900" alt="A concept drawing: a disc thrown into a net in a snowy field, and a simulated flight along a virtual hole on a phone screen.">
+          <figcaption class="art-note">Concept drawing. The flight on the phone is simulated.</figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- Status and target price. PRE-LAUNCH: this becomes the buy section again when orders open (see README) -->
-    <section class="buy" id="buy">
-      <div class="wrap buy-grid">
-        <div class="buy-copy">
-          <h2>In development</h2>
-          <p class="lead">Orders are not open. Here is the plan, and where each part stands.</p>
-          <ul class="plan">
-            <li><strong>Smart tag</strong> <span>Prototype in testing</span></li>
-            <li><strong>Mobile app</strong> <span>Planned, not built yet</span></li>
-            <li><strong>AI coach</strong> <span>Planned, not built yet</span></li>
-            <li><strong>Simulator</strong> <span>Planned, not built yet</span></li>
-          </ul>
-          <p>Our plan is one price for all four, with nothing extra to pay for the app, the AI coach or the simulator. That can change before launch.</p>
-        </div>
-        <div class="buy-card">
-          <p class="price-label">Target price</p>
-          <p class="price">$89 <small>USD</small></p>
-          <p class="price-alt">or $126.99 CAD</p>
-          <p>A target, not a final price. Shipping, taxes and what is in the box will be confirmed before orders open.</p>
-          <a class="btn btn--lg btn--block" href="#status">See prototype details</a>
+    <section class="section" id="buy">
+      <div class="wrap">
+        <div class="status-box">
+          <div>
+            <h2>Where it stands</h2>
+            <p class="lead">In development. Orders are not open. Here is the plan, and where each part stands.</p>
+            <ul class="plan">
+              <li><strong>Smart tag</strong> <span class="live">Prototype in testing</span></li>
+              <li><strong>Mobile app</strong> <span>Planned, not built yet</span></li>
+              <li><strong>AI coach</strong> <span>Planned, not built yet</span></li>
+              <li><strong>Simulator</strong> <span>Planned, not built yet</span></li>
+            </ul>
+            <p>Our plan is one price for all four, with nothing extra to pay for the app, the AI coach or the simulator. That can change before launch.</p>
+          </div>
+          <div class="price-card">
+            <p class="price-label">Target price</p>
+            <p class="price">$89 <small>USD</small></p>
+            <p class="price-alt">or $126.99 CAD</p>
+            <p>A target, not a final price. Shipping, taxes and what is in the box will be confirmed before orders open.</p>
+            <a class="btn btn--dark" href="#status">See prototype details</a>
+          </div>
         </div>
       </div>
     </section>
@@ -208,19 +231,41 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <a class="logo" href="index.html" aria-label="DiscTrace home">
-        <img src="assets/logo-mark-light.svg" width="34" height="34" alt="">
-        <span class="logo-word">Disc<span>Trace</span></span>
-      </a>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="smart-tag.html">Smart tag</a>
-        <a href="simulator.html">Simulator</a>
-        <a href="founders.html">Founders</a>
-        <a href="index.html#questions">Questions</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-      <p class="footer-note">© 2026 DiscTrace. Based in Canada.</p>
+    <div class="wrap">
+      <p class="footer-big">Know your throw.</p>
+      <div class="footer-cols">
+        <div>
+          <h2>The tag</h2>
+          <ul>
+            <li><a href="smart-tag.html">Smart tag</a></li>
+            <li><a href="smart-tag.html#status">Where the prototype is today</a></li>
+            <li><a href="smart-tag.html#specs">Specs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Planned</h2>
+          <ul>
+            <li><a href="smart-tag.html#app">The app and AI coach</a></li>
+            <li><a href="simulator.html">The simulator plan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>DiscTrace</h2>
+          <ul>
+            <li><a href="founders.html">Founders</a></li>
+            <li><a href="index.html#questions">Questions</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">
+        <a class="logo" href="index.html" aria-label="DiscTrace home">
+          <img src="assets/logo-mark-light.svg" width="28" height="28" alt="">
+          DiscTrace
+        </a>
+        <p>In development. Orders are not open.</p>
+        <p>© 2026 DiscTrace. Based in Canada.</p>
+      </div>
     </div>
   </footer>
 </body>
