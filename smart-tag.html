@@ -10,8 +10,17 @@
   <meta property="og:title" content="The smart tag | DiscTrace">
   <meta property="og:description" content="A removable disc golf sensor, in development. A prototype is being tested. Orders are not open.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://disctrace.ca/smart-tag.html">
+  <!-- SHARE IMAGE: the picture shown when a link to the site is pasted into a chat or a post -->
+  <meta property="og:image" content="https://disctrace.ca/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An illustration of a disc with the yellow DiscTrace tag flying toward a basket on a wooded fairway.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#203629">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -30,7 +39,9 @@
       <nav class="nav" aria-label="Main">
         <a href="smart-tag.html" aria-current="page">Smart tag</a>
         <a href="simulator.html">Simulator</a>
+        <!-- FOUNDERS LINK: hidden until founders.html is filled in (see README). To show it, delete this line and the "End of hidden link" line.
         <a href="founders.html">Founders</a>
+        End of hidden link -->
       </nav>
       <a class="btn btn--line" href="#status">See prototype</a>
     </div>
@@ -108,7 +119,9 @@
           <h2>Moves from disc to disc</h2>
           <p class="lead">The tag is designed to come off one disc and go on the next.</p>
           <p>Which discs it fits is still being tested, so we are not promising any yet.</p>
+          <!-- HIDDEN until it is decided. To show it, replace the span with real text and delete this line and the "End of hidden line" line.
           <p><span class="ph">Placeholder: how the tag attaches</span></p>
+          End of hidden line -->
         </div>
         <img class="swap-art" src="assets/tag-swap.svg" width="1200" height="400" alt="An illustration of one tag on a disc, with dotted arrows to the empty centres of two other discs.">
       </div>
@@ -162,12 +175,15 @@
       </div>
     </section>
 
-    <!-- Specs: every value is a placeholder until real numbers are ready -->
+    <!-- Specs: the table is hidden until real numbers are ready (see the comment inside) -->
     <section class="section section--white" id="specs">
       <div class="wrap duo">
         <h2>Tag specs</h2>
         <div>
-          <p>The prototype is not the final design. Each specification will be filled in once it is tested.</p>
+          <p class="lead">There are no specifications to publish yet. The prototype is not the final design.</p>
+          <p>Once testing supports them, this section will list weight, size, battery life, charging, water resistance, how the tag attaches, phone connection, supported phones, what is in the box and the warranty.</p>
+          <!-- SPECS TABLE: hidden so no placeholder shows on the live page. When you have real numbers, replace each
+               <span class="ph">…</span>, delete any row you cannot fill yet, then delete this comment line and the "End of hidden specs" line.
           <table class="specs">
             <tbody>
               <tr><th scope="row">Weight</th><td><span class="ph">Placeholder: weight</span></td></tr>
@@ -182,6 +198,7 @@
               <tr><th scope="row">Warranty</th><td><span class="ph">Placeholder: warranty</span></td></tr>
             </tbody>
           </table>
+          End of hidden specs -->
         </div>
       </div>
     </section>
@@ -222,7 +239,10 @@
             <p class="price">$89 <small>USD</small></p>
             <p class="price-alt">or $126.99 CAD</p>
             <p>A target, not a final price. Shipping, taxes and what is in the box will be confirmed before orders open.</p>
-            <a class="btn btn--dark" href="#status">See prototype details</a>
+            <!-- NOTIFY BUTTON: opens a pre-filled email to you. To use a signup form instead, see "Signup" in the README -->
+            <a class="btn btn--dark" href="mailto:support@disctrace.ca?subject=Tell%20me%20when%20orders%20open&amp;body=Please%20email%20me%20when%20DiscTrace%20orders%20open.">Tell me when orders open</a>
+            <p class="notify-note">This opens an email to us. Send it, and we will write to you when orders open.</p>
+            <a class="more" href="#status">See prototype details</a>
           </div>
         </div>
       </div>
@@ -232,7 +252,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="footer-big">Know your throw.</p>
+      <p class="footer-big">See your throw.</p>
       <div class="footer-cols">
         <div>
           <h2>The tag</h2>
@@ -252,7 +272,9 @@
         <div>
           <h2>DiscTrace</h2>
           <ul>
+            <!-- FOUNDERS LINK: hidden until founders.html is filled in (see README). To show it, delete this line and the "End of hidden link" line.
             <li><a href="founders.html">Founders</a></li>
+            End of hidden link -->
             <li><a href="index.html#questions">Questions</a></li>
             <li><a href="index.html#contact">Contact</a></li>
           </ul>
