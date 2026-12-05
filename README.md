@@ -1,6 +1,6 @@
 # DiscTrace website
 
-A static site: four pages, one stylesheet and a folder of graphics. No build step and no JavaScript.
+A static site: four pages, one stylesheet and a folder of graphics. No build step, and no JavaScript apart from one short snippet at the top of each page that tidies the address bar (see Page addresses).
 
 This is the nature-theme version: forest greens, a landscape at the top of the home page, and the pages laid out as a story (field notes, a trail of steps, a field log) instead of a row of product blocks. The wording and the facts are the same as the previous version.
 
@@ -34,7 +34,7 @@ Since December 2026 every page says what is true today: one prototype is being t
 Links between pages leave off `.html`: the homepage is `/`, and the others are `/smart-tag`, `/simulator` and `/founders`. GitHub Pages serves `founders.html` at `/founders` on its own, so the files keep their `.html` names. Write new links the same way (`href="/founders"`, `href="/smart-tag#status"`, `href="/#contact"`).
 
 - **Previewing on your computer.** Opening a file by double-clicking, or `python3 -m http.server`, will not follow these links. Use `npx serve` from this folder, which handles them the way GitHub Pages does.
-- **The old addresses still load.** `disctrace.ca/founders.html` keeps working and cannot be redirected on GitHub Pages. On launch day, when the `noindex` line comes out, add `<link rel="canonical" href="https://disctrace.ca/founders">` (with each page's own address) so search engines list only the short one.
+- **The old addresses still load.** `disctrace.ca/founders.html` keeps working and cannot be redirected on GitHub Pages. A short script near the top of every page (marked `SHORT ADDRESSES`) swaps the address bar to the short one when someone arrives that way, from a bookmark or the browser's history. Copy it into any new page. On launch day, when the `noindex` line comes out, add `<link rel="canonical" href="https://disctrace.ca/founders">` (with each page's own address) so search engines list only the short one.
 - **Other hosts.** Netlify and Cloudflare Pages also serve the short addresses. Ordinary web hosting may need a setting for it.
 
 ## Before orders open
