@@ -29,6 +29,14 @@ Since December 2026 every page says what is true today: one prototype is being t
 - **Contact email.** Set to `support@disctrace.ca` in the Contact section of `index.html` and on `founders.html`. To change it, edit the address in both places on that line (the `mailto:` link and the visible text).
 - **Hidden from search engines.** Every page has a `noindex` line near the top, marked with a comment. Delete it on launch day.
 
+## Page addresses
+
+Links between pages leave off `.html`: the homepage is `/`, and the others are `/smart-tag`, `/simulator` and `/founders`. GitHub Pages serves `founders.html` at `/founders` on its own, so the files keep their `.html` names. Write new links the same way (`href="/founders"`, `href="/smart-tag#status"`, `href="/#contact"`).
+
+- **Previewing on your computer.** Opening a file by double-clicking, or `python3 -m http.server`, will not follow these links. Use `npx serve` from this folder, which handles them the way GitHub Pages does.
+- **The old addresses still load.** `disctrace.ca/founders.html` keeps working and cannot be redirected on GitHub Pages. On launch day, when the `noindex` line comes out, add `<link rel="canonical" href="https://disctrace.ca/founders">` (with each page's own address) so search engines list only the short one.
+- **Other hosts.** Netlify and Cloudflare Pages also serve the short addresses. Ordinary web hosting may need a setting for it.
+
 ## Before orders open
 
 A checklist, not legal advice. The Competition Bureau and Health Canada pages linked here are the sources to read.
