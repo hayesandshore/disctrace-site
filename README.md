@@ -1,8 +1,8 @@
 # DiscTrace website
 
-A static site: four pages, one stylesheet and a folder of graphics. No build step and no JavaScript.
+A static site: four pages, a shared stylesheet, one more stylesheet for the home page layout, and a folder of graphics. No build step and no JavaScript.
 
-This is the nature-theme version: forest greens, a landscape at the top of the home page, and the pages laid out as a story (field notes, a trail of steps, a field log) instead of a row of product blocks. The wording and the facts are the same as the previous version.
+This is the nature-theme version: forest greens, a landscape at the top of the home page, and the pages laid out as a story (field notes, a trail of steps, a field log) instead of a row of product blocks. The home page uses a centred "poster" layout: a full-window picture, then one column down the middle.
 
 ## Files
 
@@ -13,6 +13,7 @@ This is the nature-theme version: forest greens, a landscape at the top of the h
 | `simulator.html` | Simulator details |
 | `founders.html` | Who is building DiscTrace and why |
 | `styles.css` | Colours, type and layout for every page |
+| `home.css` | The home page's centred layout. Only `index.html` loads it, after `styles.css` |
 | `assets/` | Logo, favicon and illustrations (all SVG) |
 
 ## The site is in pre-launch wording
@@ -20,7 +21,9 @@ This is the nature-theme version: forest greens, a landscape at the top of the h
 Since December 2026 every page says what is true today: one prototype is being tested, orders are not open, and the app, the AI coach and the simulator are planned.
 
 - **Buttons.** There is no buy button. The header button and the large buttons go to "Where the prototype is today" on `smart-tag.html` (`#status`). Keep that section current: it is dated in its first line.
-- **Price.** The "Where it stands" box near the bottom of each page shows `$89 USD ($126.99 CAD)` under the label "Target price". The same figures appear in two answers under Common questions (`index.html`) and Simulator questions (`simulator.html`).
+- **Price.** On `smart-tag.html` and `simulator.html` the "Where it stands" box shows `$89 USD ($126.99 CAD)` under the label "Target price". On `index.html` the price is in "The DiscTrace smart tag" section (below). The same figures appear in two answers under Common questions (`index.html`) and Simulator questions (`simulator.html`).
+- **The product section on the home page.** "The DiscTrace smart tag" on `index.html` reads like a product listing: name, price, and the four parts. Its status lives in the starred note at the bottom of the section, and a star marks the price and each part that is not built. Keep the note true: when a part is built or the price is final, change the note and remove that star. The button there still goes to the prototype status, not to a checkout.
+- **Left out for now.** The home page section on the planned AI coach and simulator ("Still down the trail") was removed in December 2026. Both still have their own pages. The section is in this file's history on GitHub if you want it back.
 - **What the tag measures.** The pages say the prototype estimates release speed and spin, that distance is an estimate, and that release angle is planned and not measured yet. Change these only when testing supports it.
 - **Simulator.** Described as a concept. The page asks visitors not to throw indoors, because no net or room setup has been tested.
 - **Field notes and field log.** "Where the prototype is today" on `smart-tag.html` is dated in its first line. The "Field notes" section near the top of `index.html` repeats it in two sentences. When the prototype, the testing or the app changes, update both, and the date on both.
@@ -44,12 +47,12 @@ A checklist, not legal advice. The Competition Bureau and Health Canada pages li
 1. **Test before you claim.** In Canada a performance claim has to rest on adequate and proper testing done before the claim is published ([Competition Bureau](https://competition-bureau.canada.ca/en/node/47)). For each claim on the site (which discs, which throws, speed, spin, angle, distance, battery life), keep the test results behind it, including missed throws and discs that did not fit.
 2. **Say which discs, mounts and throw types were tested.** Put the list on `smart-tag.html` in place of "still being tested".
 3. **Say what a distance means.** Measured or estimated outdoors; projected for a throw into a net, with the path labelled as simulated.
-4. **Say what works on launch day.** In the "Where it stands" box, list what the buyer gets on day one and what is still planned.
+4. **Say what works on launch day.** In the "Where it stands" box (on the home page: the product section and its starred note), list what the buyer gets on day one and what is still planned.
 5. **Price.** Remove "Target price" only when the price is final. Any fixed fee every buyer must pay has to be in the advertised price; sales tax is treated differently ([Competition Bureau on drip pricing](https://competition-bureau.canada.ca/en/node/662)).
 6. **Simulator.** Publish tested net and clearance requirements before the page tells anyone to throw indoors. Promise only courses you can deliver, and check the rights to any maps, imagery or logos.
 7. **Mount safety.** Publish how to check the mount before each throw and when to stop using a damaged or loose one. Give customers a clear way to report a tag coming off or an injury.
 8. **Incident reporting.** Once you sell in Canada, health or safety incidents involving the product have to be reported to Health Canada, with a first report due within two days of learning of one ([Health Canada](https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident/industry.html)).
-9. **Bring back the buy button.** In the "Where it stands" box on each page, change the heading back to an offer, replace the "See prototype details" button with a link to your checkout, and fill in shipping and tax details. Then delete the `noindex` line on every page.
+9. **Bring back the buy button.** In the "Where it stands" box on each page (on the home page: the product section), change the heading back to an offer, replace the "See prototype details" button with a link to your checkout, and fill in shipping and tax details. Then delete the `noindex` line on every page.
 
 ## Swapping graphics for photos
 
