@@ -3,6 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SHORT ADDRESSES: the old .html addresses still load, so this swaps the address bar to the short one
+       (founders.html becomes /founders, index.html becomes /). It is in every page. -->
+  <script>
+    (function () {
+      var p = location.pathname;
+      var clean = p.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+      if (clean !== p) history.replaceState(null, '', clean + location.search + location.hash);
+    })();
+  </script>
   <!-- HIDDEN FROM SEARCH ENGINES until launch: delete the next line on launch day (it is in every page) -->
   <meta name="robots" content="noindex">
   <title>DiscTrace | The smart tag for disc golf</title>
