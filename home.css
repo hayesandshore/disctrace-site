@@ -1,0 +1,66 @@
+/* Home page layout: one centred column from top to bottom ("poster" style).
+   Only index.html loads this file, after styles.css, so these rules win on the home page. */
+
+/* Header: links left, logo in the middle, button right */
+.header-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.header-row .nav { order: -1; }
+.header-row .btn { justify-self: end; }
+
+/* Welcome: a full-window picture with the words in the middle */
+.hero { align-items: center; min-height: clamp(36rem, 100vh, 62rem); text-align: center; }
+.hero::after { background: rgba(22, 38, 29, .5); }
+.hero-copy { padding-block: 8rem 5rem; }
+.hero-copy h1 { max-width: none; font-size: clamp(3rem, 9vw, 8rem); }
+.hero-copy .lead { margin-inline: auto; }
+.cta-row { flex-direction: column; justify-content: center; }
+
+/* The centred column every section uses */
+.col { max-width: calc(46rem + 2 * var(--gutter)); text-align: center; }
+.col > .lead { margin-top: 1rem; }
+
+/* Steps: number on top, a dashed line down to the next one */
+.col .trail { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 3rem 0 0; border: 0; }
+.col .trail li { padding: 0; }
+.col .trail-mark { position: static; margin: 0 auto 1rem; }
+.col .trail li:not(:last-child)::after { content: ""; display: block; width: 0; height: 3rem; margin: 1.5rem auto; border-left: 3px dashed var(--moss); }
+
+/* Measures: name on the left, what it is on the right */
+.col .legend { grid-template-columns: minmax(0, 1fr); gap: 0; text-align: left; }
+.col .legend li { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: .25rem 1.5rem; align-items: baseline; padding-block: 1.25rem; }
+.col .legend li:last-child { border-bottom: 1px solid rgba(255, 255, 255, .3); }
+.col .legend h3 { margin: 0; }
+.col .legend-key { justify-content: center; }
+.meas-more { margin-top: 2rem; }
+
+/* Planned: one under the other. Not used while the "Still down the trail" section is left out. */
+.col .tiles { grid-template-columns: minmax(0, 1fr); gap: 4rem; margin-top: 3rem; }
+.col .tile:not(.tile--contain) img { aspect-ratio: 16 / 9; }
+.col .tile--contain img { aspect-ratio: 16 / 9; }
+
+/* The product: name, price, then what comes with it. Wider than the reading column. */
+.product { max-width: calc(61.25rem + 2 * var(--gutter)); text-align: center; }
+.product .lead { max-width: 40rem; margin: 1.125rem auto 0; }
+.product .price { margin-top: 2.5rem; font-size: clamp(5.5rem, 13vw, 10rem); white-space: nowrap; }
+.product .price small { font-size: .27em; }
+.product .price-alt { margin: .625rem 0 1.625rem; font-size: 1.3125rem; }
+.parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; margin: 3.75rem 0 0; padding: 0; list-style: none; text-align: left; }
+.parts li { padding-top: 1rem; border-top: 3px solid var(--ink); }
+.parts h3 { margin-bottom: .5rem; font-weight: 900; font-size: 1.25rem; }
+.parts p { font-size: 1rem; line-height: 1.5; }
+/* The starred note under the product */
+.fine-print { margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-family: var(--sans); font-weight: 500; font-size: .875rem; line-height: 1.55; color: var(--muted); }
+
+.col .faq { margin-top: 2.5rem; text-align: left; }
+.footer-big { text-align: center; }
+
+@media (max-width: 820px) {
+  .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .header-row { display: flex; }
+  .header-row .nav { order: 0; }
+  .col .legend li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .parts { grid-template-columns: minmax(0, 1fr); }
+}

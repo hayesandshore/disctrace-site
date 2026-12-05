@@ -16,6 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <!-- The home page layout (centred, "poster" style): its rules are in home.css, loaded after styles.css -->
+  <link rel="stylesheet" href="home.css">
 </head>
 
 <body>
@@ -38,12 +40,12 @@
 
   <main id="main">
 
-    <!-- Welcome. To use a photo, change the src on the hero-img line (see README) -->
+    <!-- Welcome: everything centred over the picture -->
     <section class="hero">
       <img class="hero-img" src="assets/hero-landscape.svg" width="1600" height="900" alt="An illustration of a wooded disc golf fairway at dawn. A disc with the yellow DiscTrace tag flies along a dotted path toward a basket.">
       <div class="wrap hero-copy">
         <h1>Know your throw.</h1>
-        <p class="lead"> An advanced removable disc golf sensor, in development. Built to trace your disc and show you what to work on.</p>
+        <p class="lead">An advanced removable disc golf sensor, in development. Built to trace your disc and show you what to work on.</p>
         <div class="cta-row">
           <a class="btn btn--light" href="/smart-tag#status">See details</a>
           <p class="status-note">Currently in development; orders coming soon :)</p>
@@ -53,26 +55,20 @@
 
     <!-- Field notes. KEEP THIS TRUE: it repeats "Where the prototype is today" on smart-tag.html. Update both together. -->
     <section class="section" id="notes">
-      <div class="wrap duo">
-        <div>
-          <p class="kicker">Field notes, as of December 2026</p>
+      <div class="wrap col stack">
+        <p class="kicker">Field notes, as of December 2026</p>
           <h2>The first throws, outside.</h2>
-        </div>
-        <div class="stack">
-          <p class="lead">One working prototype exists. So far it has been out for a small number of outdoor throws: backhand, forehand and overhead.</p>
+        <p class="lead">One working prototype exists. So far it has been out for a small number of outdoor throws: backhand, forehand and overhead.</p>
           <p>Testing is ongoing, and the prototype does not catch every throw yet. Everything else on this page is what we are building toward, and we say so where it is.</p>
           <a class="more" href="/smart-tag#status">Read where the prototype is today</a>
-        </div>
       </div>
     </section>
 
-    <!-- How it works -->
+    <!-- How it works: one step under the next -->
     <section class="section section--white" id="how">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>From the tee pad</h2>
+      <div class="wrap col">
+        <h2>From the tee pad</h2>
           <p class="lead">This is how we are building it to work. One prototype exists today.</p>
-        </div>
         <ol class="trail">
           <li>
             <span class="trail-mark" aria-hidden="true">1</span>
@@ -93,13 +89,11 @@
       </div>
     </section>
 
-    <!-- What the tag measures -->
+    <!-- What the tag measures: one row each -->
     <section class="section section--forest" id="measures">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>What the tag reads</h2>
+      <div class="wrap col">
+        <h2>What the tag reads</h2>
           <p class="lead">What the prototype estimates today, and what is still planned.</p>
-        </div>
         <ul class="legend">
           <li>
             <h3><span class="dot" aria-hidden="true"></span>Speed</h3>
@@ -123,82 +117,57 @@
           <span><span class="dot dot--est" aria-hidden="true"></span>Calculated values</span>
           <span><span class="dot dot--planned" aria-hidden="true"></span>Planned</span>
         </p>
-        <p style="margin-top: 2rem"><a class="more" href="/smart-tag">See the smart tag</a></p>
+        <p class="meas-more"><a class="more" href="/smart-tag">See the smart tag</a></p>
       </div>
     </section>
 
-    <!-- AI coach and simulator: both planned -->
-    <section class="section" id="planned">
-      <div class="wrap">
-        <div class="section-head" style="margin-bottom: 3rem">
-          <h2>Still down the trail</h2>
-          <p class="lead">Two parts of the plan that are not built yet.</p>
-        </div>
-        <div class="tiles">
-          <article class="tile tile--contain" id="coach">
-            <figure>
-              <img src="assets/app-concept.svg" width="340" height="660" alt="A concept drawing of the DiscTrace app: boxes for speed, spin, release angle and distance, a flight path and an AI coach card. Every number reads zero.">
-              <figcaption class="art-note">App concept. Not a real screen, and no real numbers.</figcaption>
-            </figure>
-            <h3>A coach for the off days</h3>
-            <p>Planned: a coach in the app that looks at your numbers and suggests what to work on next.</p>
-            <p>It is not built yet.</p>
-          </article>
-          <article class="tile" id="simulator">
-            <figure>
-              <img style="object-position: 88% center" src="assets/simulator-winter.svg" width="1600" height="900" alt="A concept drawing: a disc thrown into a net in a snowy field, and a simulated flight along a virtual hole on a phone screen.">
-              <figcaption class="art-note">Concept drawing. The flight on the phone is simulated.</figcaption>
-            </figure>
-            <h3>A course for the snow months</h3>
-            <p>The idea: you throw into a net, and the app shows where that throw is projected to go on a virtual course.</p>
-            <p>It is a concept. It has not been built or tested.</p>
-            <a class="more" href="/simulator">See the simulator plan</a>
-          </article>
-        </div>
+    <!-- The product and its target price. The starred note at the bottom carries the status: KEEP IT TRUE.
+         PRE-LAUNCH: this becomes the buy section when orders open (see README) -->
+    <section class="section" id="buy">
+      <div class="wrap product">
+        <h2>The DiscTrace smart tag</h2>
+        <p class="lead">A removable sensor that reads your throw. The app, the AI coach and the simulator come with it, for one price.</p>
+        <p class="price">$89 <small>USD*</small></p>
+        <p class="price-alt">or $126.99 CAD</p>
+        <a class="btn btn--dark" href="/smart-tag#status">See prototype details</a>
+        <ul class="parts">
+          <li>
+            <h3>Smart tag</h3>
+            <p>Goes on your disc and reads your throw. Comes off one disc and goes on the next.</p>
+          </li>
+          <li>
+            <h3>Mobile app*</h3>
+            <p>Your numbers on your phone after a throw.</p>
+          </li>
+          <li>
+            <h3>AI coach*</h3>
+            <p>Looks at your numbers and suggests what to work on next.</p>
+          </li>
+          <li>
+            <h3>Simulator*</h3>
+            <p>Throw into a net and see the projected flight on a virtual course.</p>
+          </li>
+        </ul>
+        <p class="fine-print">* DiscTrace is in development and orders are not open. The smart tag is a prototype in testing. The app, the AI coach and the simulator are planned and not built yet. $89 USD is our target price, not a final one.</p>
       </div>
     </section>
+
+    <!-- The planned AI coach and simulator section ("Still down the trail") is left out for now.
+         To bring it back, copy it from this file's history on GitHub (December 2026) and see the "Planned" rules in home.css. -->
 
     <!-- About us -->
     <section class="section section--white" id="about">
-      <div class="wrap duo">
+      <div class="wrap col stack">
         <h2>Two friends, one tag, proudly Canadan.</h2>
-        <div class="stack">
-          <p class="lead">DiscTrace is a new disc golf technology company based in Canada.</p>
+        <p class="lead">DiscTrace is a new disc golf technology company based in Canada.</p>
           <p>A smart tag created for, with, and by disc golfers.</p>
           <a class="more" href="/founders">Meet the founders</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Status and target price. PRE-LAUNCH: this becomes the buy section again when orders open (see README) -->
-    <section class="section" id="buy">
-      <div class="wrap">
-        <div class="status-box">
-          <div>
-            <h2>Where it stands</h2>
-            <p class="lead">In development. Orders are not open. Here is the plan, and where each part stands.</p>
-            <ul class="plan">
-              <li><strong>Smart tag</strong> <span class="live">Prototype in testing</span></li>
-              <li><strong>Mobile app</strong> <span>Planned, not built yet</span></li>
-              <li><strong>AI coach</strong> <span>Planned, not built yet</span></li>
-              <li><strong>Simulator</strong> <span>Planned, not built yet</span></li>
-            </ul>
-            <p>Our plan is one price for all four, with nothing extra to pay for the app, the AI coach or the simulator. That can change before launch.</p>
-          </div>
-          <div class="price-card">
-            <p class="price-label">Target price</p>
-            <p class="price">$89 <small>USD</small></p>
-            <p class="price-alt">or $126.99 CAD</p>
-            <p>This is our target, not a final price. Our goal is to make a high-quality, affordable product</p>
-            <a class="btn btn--dark" href="/smart-tag#status">See prototype details</a>
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- Common questions -->
-    <section class="section section--white" id="questions">
-      <div class="wrap duo">
+    <section class="section" id="questions">
+      <div class="wrap col">
         <h2>Common questions</h2>
         <div class="faq">
           <details>
@@ -269,13 +238,11 @@
 
     <!-- Contact -->
     <section class="section section--forest" id="contact">
-      <div class="wrap duo">
+      <div class="wrap col stack">
         <h2>No question is a bad question</h2>
-        <div class="stack">
-          <p class="lead">Want to get in touch with the founders? Send us an email!</p>
+        <p class="lead">Want to get in touch with the founders? Send us an email!</p>
           <!-- CONTACT EMAIL: to change it, edit the address in both places on the next line -->
           <a class="contact-link" href="mailto:support@disctrace.ca">support@disctrace.ca</a>
-        </div>
       </div>
     </section>
 
@@ -311,9 +278,9 @@
       </div>
       <div class="footer-note">
         <a class="logo" href="/" aria-label="DiscTrace home">
-          <img src="assets/logo-mark-light.svg" width="28" height="28" alt="">
-          DiscTrace
-        </a>
+        <img src="assets/logo-mark-light.svg" width="28" height="28" alt="">
+        DiscTrace
+      </a>
         <p>In development; orders coming soon :)</p>
         <p>© 2026 DiscTrace. Based in Canada.</p>
       </div>
