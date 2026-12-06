@@ -212,8 +212,7 @@ a:hover { color: var(--ink); }
 .site-footer { padding-block: 4rem 2rem; background: var(--pine); color: var(--sage); font-family: var(--sans); font-size: .9375rem; }
 .site-footer a { color: var(--sage); }
 .site-footer a:hover { color: #fff; }
-.footer-big { font-weight: 900; font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: .95; letter-spacing: -.03em; color: #fff; }
-.footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, .2); }
+.footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2rem; }
 .footer-cols h2 { margin-bottom: .75rem; font-size: .9375rem; font-weight: 800; letter-spacing: 0; color: #fff; }
 .footer-cols ul { margin: 0; padding: 0; list-style: none; }
 .footer-cols li + li { margin-top: .4rem; }
