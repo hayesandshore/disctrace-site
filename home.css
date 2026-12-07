@@ -1,11 +1,6 @@
 /* Home page layout: one centred column from top to bottom ("poster" style).
    Only index.html loads this file, after styles.css, so these rules win on the home page. */
 
-/* Header: links left, logo in the middle, button right */
-.header-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-.header-row .nav { order: -1; }
-.header-row .btn { justify-self: end; }
-
 /* Welcome: a full-window picture with the words in the middle */
 .hero { align-items: center; min-height: clamp(36rem, 100vh, 62rem); text-align: center; }
 .hero::after { background: rgba(22, 38, 29, .5); }
@@ -56,8 +51,6 @@
   .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
-  .header-row { display: flex; }
-  .header-row .nav { order: 0; }
   .col .legend li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
