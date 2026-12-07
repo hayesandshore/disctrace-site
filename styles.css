@@ -127,20 +127,10 @@ a:hover { color: var(--ink); }
 .tile h3 { margin: 1.25rem 0 .5rem; font-weight: 900; font-size: 1.875rem; letter-spacing: -.02em; }
 .tile .more { display: inline-block; margin-top: .75rem; }
 
-/* ---------- Where it stands: plan and target price ---------- */
-
-.status-box { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4rem); padding: clamp(1.5rem, 4vw, 3rem); border: 3px solid var(--ink); background: var(--white); }
-.status-box .lead { margin-top: 1rem; }
-.plan { margin: 1.5rem 0; padding: 0; list-style: none; font-family: var(--sans); font-size: 1rem; }
-.plan li { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--line); }
-.plan li:last-child { border-bottom: 1px solid var(--line); }
-.plan strong { font-weight: 800; }
-.plan .live { color: var(--river); font-weight: 700; }
-.price-label { font-family: var(--sans); font-weight: 800; font-size: .9375rem; }
+/* ---------- Price figures (the home page lays them out in home.css) ---------- */
 .price { font-family: var(--sans); font-weight: 900; font-size: clamp(4rem, 8vw, 5.5rem); line-height: 1; letter-spacing: -.04em; }
 .price small { font-size: 1.5rem; letter-spacing: 0; }
 .price-alt { margin: .25rem 0 1rem; font-size: 1.125rem; }
-.price-card .btn { margin-top: 1.5rem; }
 
 /* ---------- Questions ---------- */
 
@@ -228,7 +218,7 @@ a:hover { color: var(--ink); }
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 820px) {
-  .duo, .page-top .duo, .status-box, .pdp { grid-template-columns: minmax(0, 1fr); }
+  .duo, .page-top .duo, .pdp { grid-template-columns: minmax(0, 1fr); }
   .log li { grid-template-columns: minmax(0, 1fr); }
 }
 
