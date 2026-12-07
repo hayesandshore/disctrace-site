@@ -182,7 +182,7 @@ a:hover { color: var(--ink); }
 .swap-art { width: 100%; background: var(--stone); }
 .render-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); margin-top: clamp(1.25rem, 3vw, 2.5rem); }
 .render-pair figure, .render-wide { margin: 0; }
-.render-pair img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--stone); }
+.render-pair img { width: 100%; aspect-ratio: 1; object-fit: cover; }   /* square tiles; each picture fills its tile */
 .render-wide { padding-bottom: clamp(4rem, 9vw, 7rem); }
 .render-wide img { width: 100%; }
 .phone-art { margin: 0 auto; max-width: 300px; }
