@@ -14,7 +14,7 @@ This is the nature-theme version: forest greens, a landscape at the top of the h
 | `founders.html` | Who is building DiscTrace and why |
 | `styles.css` | Colours, type and layout for every page |
 | `home.css` | The home page's centred layout. Only `index.html` loads it, after `styles.css` |
-| `assets/` | Logo, favicon and illustrations (all SVG) |
+| `assets/` | Logo, favicon and concept drawings (SVG), and the product renders (`render-*.webp`) |
 
 ## The site is in pre-launch wording
 
@@ -27,7 +27,8 @@ Since December 2026 every page says what is true today: one prototype is being t
 - **What the tag measures.** The pages say the prototype estimates release speed and spin, that distance is an estimate, and that release angle is planned and not measured yet. Change these only when testing supports it.
 - **Simulator.** Described as a concept. The page asks visitors not to throw indoors, because no net or room setup has been tested.
 - **Field notes and field log.** "Where the prototype is today" on `smart-tag.html` is dated in its first line. The "Field notes" section near the top of `index.html` repeats it in two sentences. When the prototype, the testing or the app changes, update both, and the date on both.
-- **Graphics.** The app screen, the simulator drawing and the course map carry a line under them saying they are concepts. Every picture is an illustration, not a photo of the tag.
+- **Graphics.** The app screen, the simulator drawing and the course map carry a line under them saying they are concepts. No picture on the site is a photo of the tag.
+- **Product renders.** The pictures named `render-*.webp` are computer renders made from the hardware CAD file (the pod and its mount are the real design; the disc, grass, sky and trees are made up). Each one has "Design rendering." in the line under it. Keep that line until they are replaced by real photos.
 - **Placeholders.** Search for `Placeholder:` to find every spot that still needs a real fact (specs, shipping, returns, supported phones, your story and founder bios). Each one shows on the page as a dashed yellow tag. Replace the whole `<span class="ph">…</span>` with your text. On `founders.html` the larger dashed boxes mark where photos go: replace each `<div class="photo-ph">…</div>` with an `<img>` tag.
 - **Contact email.** Set to `support@disctrace.ca` in the Contact section of `index.html` and on `founders.html`. To change it, edit the address in both places on that line (the `mailto:` link and the visible text).
 - **Hidden from search engines.** Every page has a `noindex` line near the top, marked with a comment. Delete it on launch day.
@@ -56,9 +57,19 @@ A checklist, not legal advice. The Competition Bureau and Health Canada pages li
 
 ## Swapping graphics for photos
 
-Each illustration is an `<img>` tag pointing at a file in `assets/`. To use a photo, add it to `assets/` and change the `src` (and the `alt` description) on that tag.
+Each picture is an `<img>` tag pointing at a file in `assets/`. To use a photo, add it to `assets/` and change the `src` (and the `alt` description) on that tag, then change or remove the note under it.
 
-The two big pictures are `assets/hero-landscape.svg` (top of the home page) and `assets/simulator-winter.svg` (top of the simulator page). A real photo of a fairway or a basket will look better than either: add it to `assets/` and change the `src` on the line marked `hero-img`. Text sits over the bottom left of the picture, so pick a photo that is quiet there.
+The two big pictures are `assets/render-flight.webp` (top of the home page) and `assets/simulator-winter.svg` (top of the simulator page); change the `src` on the line marked `hero-img`. On the home page the headline sits over the middle of the picture, so the disc is on the right. Phones get a second, tall version of the same picture, `assets/render-flight-tall.webp`, with the disc above the headline; it is the `<source>` line just above `hero-img` in `index.html`. If you change one, change both.
+
+Where each render is used:
+
+| File | Where |
+|---|---|
+| `render-flight.webp` | Top of the home page |
+| `render-flight-tall.webp` | Top of the home page on phones |
+| `render-mounted.webp` | Home page product section, and the top of the smart tag page |
+| `render-three.webp`, `render-detached.webp`, `render-key.webp` | Smart tag page, "Moves from disc to disc" |
+| `render-grass.webp` | Smart tag page, under "Moves from disc to disc" |
 
 The app screen graphic (`assets/app-concept.svg`) shows `00` for every number on purpose. Replace it with a real screenshot when you have one, then change the note under it.
 
