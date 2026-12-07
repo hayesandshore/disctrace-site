@@ -42,7 +42,11 @@
 
     <!-- Welcome: everything centred over the picture -->
     <section class="hero">
-      <img class="hero-img" src="assets/hero-landscape.svg" width="1600" height="900" alt="An illustration of a wooded disc golf fairway at dawn. A disc with the yellow DiscTrace tag flies along a dotted path toward a basket.">
+      <picture>
+        <!-- Phones get a tall crop with the disc above the headline -->
+        <source media="(max-width: 720px)" srcset="assets/render-flight-tall.webp" width="1170" height="2080">
+        <img class="hero-img" src="assets/render-flight.webp" width="2400" height="1350" alt="A design rendering of a blue golf disc in the air, seen from below. The DiscTrace pod sits in a black mount at the centre of its underside, with sky and soft trees behind.">
+      </picture>
       <div class="wrap hero-copy">
         <h1>The smart tag for disc golf.</h1>
         <p class="lead">An advanced removable disc golf sensor, in development. Built to trace your disc and show you what to work on.</p>
@@ -52,6 +56,7 @@
         </div>
       </div>
     </section>
+    <div class="wrap"><p class="art-note">Design rendering. The disc, sky and trees are computer-generated.</p></div>
 
     <!-- Field notes. KEEP THIS TRUE: it repeats "Where the prototype is today" on smart-tag.html. Update both together. -->
     <section class="section" id="notes">
@@ -125,6 +130,10 @@
          PRE-LAUNCH: this becomes the buy section when orders open (see README) -->
     <section class="section" id="buy">
       <div class="wrap product">
+        <figure class="product-shot">
+          <img src="assets/render-mounted.webp" width="1400" height="1000" alt="Smooth sage-green sensor pod seated in a black circular mount.">
+          <figcaption class="art-note">DiscTrace pod in its disc mount. Design rendering.</figcaption>
+        </figure>
         <h2>The DiscTrace smart tag</h2>
         <p class="lead">A removable sensor that reads your throw. The app, the AI coach and the simulator come with it, for one price.</p>
         <p class="price">$89 <small>USD*</small></p>

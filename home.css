@@ -4,6 +4,7 @@
 /* Welcome: a full-window picture with the words in the middle */
 .hero { align-items: center; min-height: clamp(36rem, 100vh, 62rem); text-align: center; }
 .hero::after { background: rgba(22, 38, 29, .5); }
+.hero-img { object-position: 74% center; }   /* keeps the disc in view when a narrow window crops the picture */
 .hero-copy { padding-block: 8rem 5rem; }
 .hero-copy h1 { max-width: none; font-size: clamp(3rem, 9vw, 8rem); }
 .hero-copy .lead { margin-inline: auto; }
@@ -34,6 +35,7 @@
 
 /* The product: name, price, then what comes with it. Wider than the reading column. */
 .product { max-width: calc(61.25rem + 2 * var(--gutter)); text-align: center; }
+.product-shot { max-width: 30rem; margin: 0 auto 2.25rem; }
 .product .lead { max-width: 40rem; margin: 1.125rem auto 0; }
 .product .price { margin-top: 2.5rem; font-size: clamp(5.5rem, 13vw, 10rem); white-space: nowrap; }
 .product .price small { font-size: .27em; }
@@ -52,6 +54,10 @@
 }
 @media (max-width: 720px) {
   .col .legend li { grid-template-columns: minmax(0, 1fr); }
+  /* Phones use the tall picture: the disc sits at the top, so the words start below it */
+  .hero { align-items: flex-end; min-height: 0; }
+  .hero-img { object-position: center top; }
+  .hero-copy { padding-block: 17rem 3rem; }
 }
 @media (max-width: 480px) {
   .parts { grid-template-columns: minmax(0, 1fr); }
