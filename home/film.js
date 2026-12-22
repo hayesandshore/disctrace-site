@@ -333,7 +333,7 @@ export function mountFilm({ root, canvas, photo, soft, blur, onFrame }) {
     c.userData.fast = fast; return c;
   }
 
-  const show = v3(), IN = new THREE.Vector3(), OUT = new THREE.Vector3(), turnQ = new THREE.Quaternion();
+  const show = v3(), inBasket = v3(), IN = new THREE.Vector3(), OUT = new THREE.Vector3(), turnQ = new THREE.Quaternion();
   function render(clock) {
     const T = started(clock), lay = ramp(clock, 1.45, 2.75), lead = 1 - lay, since = clock - CLICKS.reduce((a, x) => clock >= x ? x : a, -9);
     const t = warp(T), turn = turnOf(T), rate = rateOf(T), pace = Math.abs(flown(t + .01) - flown(t - .01)) / .02 + (t > GO && t < HIT ? (clamp((t - GO) / (HIT - GO)) ** .75) * .75 : 0), rest = ramp(t, HIT, HIT + .5);
@@ -361,7 +361,7 @@ export function mountFilm({ root, canvas, photo, soft, blur, onFrame }) {
     const px = finish.main.height / (2 * Math.tan(rad(cam.fov) / 2)), du = dust.material.uniforms; du.mid.value.copy(still); du.on.value = clamp((off - .35) * 2.2) * (1 - end * .6); du.wind.value = t * .012; du.swirl.value = shown(Math.min(t, 14.3)) * .05; du.focus.value = Math.max(.2, dist); du.px.value = px;
     const ru = rush.material.uniforms; ru.mid.value.copy(still); ru.len.value = .06 + pace * .9; ru.on.value = clamp(pace * 2.2 - .1) * .55 * off * (1 - end); rush.visible = ru.on.value > .01;
     spark.material.uniforms.now.value = t; spark.material.uniforms.px.value = px; spark.material.uniforms.on.value = 1; spark.material.uniforms.since.value = since; spark.visible = (t > 10 && t < 13.2) || since < 1.1;
-    basket.group.visible = t > 34.6; if (basket.group.visible) basket.hit(t - HIT);
+    basket.group.visible = t > 34.6; if (basket.group.visible) basket.swing(t - HIT, inBasket.subVectors(still, BASKET));
 
     /* Angle: a copy of the disc lifts off to level, and the dial measures the gap. */
     const A = out(t, 5.5, 6.3) * (1 - ramp(t, 8.7, 9.3)), open = ramp(t, 6.2, 7.3), swing = spring(t, 6.3, 3.6, 6.5); dial.visible = A > 0; dial.material.uniforms.on.value = A; dial.material.uniforms.hand.value = THROW.hyzer * swing;
