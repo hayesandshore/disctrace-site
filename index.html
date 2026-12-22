@@ -1,297 +1,168 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-CA">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- HIDDEN FROM SEARCH ENGINES until launch: delete the next line on launch day (it is in every page) -->
-  <meta name="robots" content="noindex">
-  <title>DiscTrace | The smart tag for disc golf</title>
-  <meta name="description" content="DiscTrace is a removable disc golf sensor, in development. We are testing a prototype that estimates release speed and spin. Orders are not open.">
-  <meta property="og:title" content="DiscTrace | The smart tag for disc golf">
-  <meta property="og:description" content="A removable disc golf sensor, in development. A prototype is being tested. Orders are not open.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#203629">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <!-- The home page layout (centred, "poster" style): its rules are in home.css, loaded after styles.css -->
-  <link rel="stylesheet" href="home.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hidden from search engines until launch day. Delete the next line on every page then. -->
+<meta name="robots" content="noindex">
+<title>DiscTrace | Read your release</title>
+<meta name="description" content="A small tag that clips under your disc and reads your release: angle, spin and speed.">
+<meta property="og:title" content="DiscTrace | Read your release">
+<meta property="og:description" content="A small tag that clips under your disc and reads your release: angle, spin and speed.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=National+Park:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home/styles.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("moves");</script>
+<script type="importmap">{"imports":{"three":"./home/vendor/three.module.min.js"}}</script>
 </head>
-
 <body>
-  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header site-header--over">
-    <div class="wrap header-row">
-      <a class="logo" href="/" aria-label="DiscTrace home">
-        <img src="assets/logo-mark-light.svg" width="34" height="34" alt="">
-        DiscTrace
-      </a>
-      <nav class="nav" aria-label="Main">
-        <a href="/smart-tag">Smart tag</a>
-        <a href="/simulator">Simulator</a>
-        <a href="/founders">Founders</a>
-      </nav>
-      <a class="btn btn--line" href="/smart-tag#status">See prototype</a>
+<header>
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="2.5" width="7" height="35" rx="1.4"/><path d="M14 2.5H19.5A17.5 17.5 0 0 1 19.5 37.5H14Z"/></svg>DiscTrace</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#tag">The tag</a>
+    <a href="#compare">Compare</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#questions">Questions</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="view" id="view">
+      <div class="world">
+      <img class="scene" id="fairway" src="home/assets/fairway.webp" width="1672" height="941" alt="View from a concrete tee pad down an open fairway at sunset, with a basket at the far end.">
+      <canvas id="birds" aria-hidden="true"></canvas>
+      <h1>Read your <span>release.</span></h1>
+      <img class="scene front" src="home/assets/fairway-front.webp" width="1672" height="461" alt="">
+      </div>
+      <img class="hand" src="home/assets/hand.webp" width="1106" height="629" alt="A hand holding out a blue disc upside down. The small green DiscTrace tag, with its logo on top, sits in the middle.">
     </div>
-  </header>
 
-  <main id="main">
+    <div class="foot">
+      <div class="intro">
+        <p>A small tag that clips under your disc and reads your release.</p>
+      </div>
+      <a class="see" href="#how">See how it works<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4 10.5l6 6 6-6"/></svg></a>
+      <p class="price-line">$89, with the app included.</p>
+    </div>
+  </section>
 
-    <!-- Welcome: everything centred over the picture -->
-    <section class="hero">
-      <picture>
-        <!-- Phones get a tall crop with the disc above the headline -->
-        <source media="(max-width: 720px)" srcset="assets/render-flight-tall.webp" width="1170" height="2080">
-        <img class="hero-img" src="assets/render-flight.webp" width="2400" height="1350" alt="A design rendering of a blue golf disc in the air, seen from below. The DiscTrace pod sits in a black mount at the centre of its underside, with sky and soft trees behind.">
-      </picture>
-      <div class="wrap hero-copy">
-        <h1>The smart tag for disc golf.</h1>
-        <p class="lead">An advanced removable disc golf sensor, in development. Built to trace your disc and show you what to work on.</p>
-        <div class="cta-row">
-          <a class="btn btn--light" href="/smart-tag#status">See details</a>
-          <p class="status-note">Currently in development; orders coming soon :)</p>
+  <section class="how" id="how">
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="shade"></div>
+      <h2>How it works</h2>
+      <p class="label" data-at="level" aria-hidden="true"><span>Level</span></p>
+      <p class="label" data-at="tick" aria-hidden="true"><span>1/100 second</span></p>
+      <p class="label lead" data-at="axis" aria-hidden="true"><span>Spin axis</span></p>
+      <p class="label lead" data-at="sensor" aria-hidden="true"><span>Motion sensors</span></p>
+      <p class="label lead" data-at="battery" aria-hidden="true"><span>Battery</span></p>
+      <div class="carry" aria-hidden="true"><b>14°</b><b>940 rpm</b><b>52 mph</b></div>
+      <div class="tell">
+        <article class="extra" data-from="0.15" data-to="2.25"><h3>Clip it on</h3><p>The tag snaps under the disc you already throw.</p></article>
+        <article class="extra" data-from="2.45" data-to="4.25"><h3>Then just throw</h3><p>The way you always do.</p></article>
+        <article class="extra" data-from="4.4" data-to="6.85"><h3>The moment you let go</h3><p>Angle, spin and speed are all set right here. They shape the rest of the flight.</p></article>
+        <article data-from="7.15" data-to="10.65"><h3>Angle</h3><p class="num"><b>14</b>°</p><p>How much the disc tilts as you let go. Thrown as a right-handed backhand, this hyzer finishes left.</p></article>
+        <article data-from="11.05" data-to="15.85"><h3>Spin</h3><p class="num"><b>940</b> <small>rpm</small></p><p>Spin keeps the disc steady in the air. More of it helps the disc hold its line.</p></article>
+        <article data-from="16.35" data-to="20.65"><h3>Speed</h3><p class="num"><b>52</b> <small>mph</small></p><p>How fast the disc leaves your hand. It’s a big part of how far you can throw.</p></article>
+        <article data-from="21.05" data-to="23.85"><h3>Tag weight</h3><p class="num"><b>3.4</b> <small>g</small></p><p>Lighter than a sheet of printer paper.</p></article>
+        <article data-from="24" data-to="27.7"><h3>Dead centre</h3><p>The tag sits right on the line the disc spins around. That keeps the weight balanced, to disturb the flight as little as possible.</p></article>
+        <article data-from="27.95" data-to="31.16"><h3>What’s inside</h3><p>Motion sensors feel the throw, and a small chip turns it into numbers.</p></article>
+        <article data-from="31.36" data-to="35.16"><h3>One tag, all your discs</h3><p>Unclip it and move it to the next disc you want to throw.</p></article>
+        <article data-from="35.91" data-to="41.76"><h3>Then it’s on your phone</h3><p>Angle, spin and speed, each in its own place.</p></article>
+        <article class="extra" data-from="42.31" data-to="44.56"><h3>Now let it fly</h3></article>
+        <article data-from="45.31" data-to="99"><h3>Read your release</h3><p>See your numbers, then have the AI review your throw to help your technique.</p></article>
+      </div>
+      <div class="bar">
+        <button type="button" class="play" data-state="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/><path class="i-again" d="M12 5V1.6L6.6 6 12 10.4V7.2a5.4 5.4 0 1 1-5.4 5.4H4.4A7.6 7.6 0 1 0 12 5z"/></svg></button>
+        <div class="parts" role="group" aria-label="Parts of the animation">
+          <button type="button">Throw</button><button type="button">Angle</button><button type="button">Spin</button><button type="button">Speed</button><button type="button">Tag</button><button type="button">Phone</button>
         </div>
       </div>
-    </section>
-    <div class="wrap"><p class="art-note">Design rendering. The disc, sky and trees are computer-generated.</p></div>
+    </div>
+  </section>
 
-    <!-- Field notes. KEEP THIS TRUE: it repeats "Where the prototype is today" on smart-tag.html. Update both together. -->
-    <section class="section" id="notes">
-      <div class="wrap col stack">
-        <p class="kicker">Field notes, as of December 2026</p>
-          <h2>The first throws, outside.</h2>
-        <p class="lead">One working prototype exists. So far it has been out for a small number of outdoor throws: backhand, forehand and overhead.</p>
-          <p>Testing is ongoing, and the prototype does not catch every throw yet. Everything else on this page is what we are building toward, and we say so where it is.</p>
-          <a class="more" href="/smart-tag#status">Read where the prototype is today</a>
-      </div>
-    </section>
+  <section class="tag" id="tag">
+    <div class="pin">
+      <h2>It rides under the disc <span>you already throw</span></h2>
+      <canvas aria-hidden="true"></canvas>
+      <svg class="lines" aria-hidden="true"></svg>
+      <figure class="cut"><svg id="cut" role="img" aria-label="A disc cut in half, drawn to scale, with the tag inside the rim."></svg></figure>
+      <ul class="facts">
+        <li><b>3.4 g</b>in weight</li>
+        <li><b>25 mm</b>across</li>
+        <li><b>7.2 mm</b>tall</li>
+      </ul>
+    </div>
+  </section>
 
-    <!-- How it works: one step under the next -->
-    <section class="section section--white" id="how">
-      <div class="wrap col">
-        <h2>From the tee pad</h2>
-          <p class="lead">This is how we are building it to work. One prototype exists today.</p>
-        <ol class="trail">
-          <li>
-            <span class="trail-mark" aria-hidden="true">1</span>
-            <h3>Attach</h3>
-            <p>The tag is designed to come off one disc and go on the next. Which discs it fits is still being tested.</p>
-          </li>
-          <li>
-            <span class="trail-mark" aria-hidden="true">2</span>
-            <h3>Throw</h3>
-            <p>Throw the way you always do. The tag records the throw.</p>
-          </li>
-          <li>
-            <span class="trail-mark" aria-hidden="true">3</span>
-            <h3>Improve</h3>
-            <p>See your numbers and what to work on next. The app for this is planned and not built yet.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- What the tag measures: one row each -->
-    <section class="section section--forest" id="measures">
-      <div class="wrap col">
-        <h2>What the tag reads</h2>
-          <p class="lead">What the prototype estimates today.</p>
-        <ul class="legend">
-          <li>
-            <h3><span class="dot" aria-hidden="true"></span>Speed</h3>
-            <p>How fast the disc leaves your hand. The prototype estimates it.</p>
-          </li>
-          <li>
-            <h3><span class="dot" aria-hidden="true"></span>Spin</h3>
-            <p>How fast the disc rotates. The prototype estimates it.</p>
-          </li>
-          <li>
-            <h3><span class="dot" aria-hidden="true"></span>Release angle</h3>
-            <p>The angle of the disc as you let go. The prototype estimates it.</p>
-          </li>
-          <li>
-            <h3><span class="dot dot--est" aria-hidden="true"></span>Distance</h3>
-            <p>How far the throw goes. An estimate worked out from the throw, not a measurement.</p>
-          </li>
-        </ul>
-        <p class="legend-key">
-          <span><span class="dot" aria-hidden="true"></span>Estimated by the prototype</span>
-          <span><span class="dot dot--est" aria-hidden="true"></span>Calculated values</span>
-        </p>
-        <p class="meas-more"><a class="more" href="/smart-tag">See the smart tag</a></p>
-      </div>
-    </section>
-
-    <!-- The product and its target price. The starred note at the bottom carries the status: KEEP IT TRUE.
-         PRE-LAUNCH: this becomes the buy section when orders open (see README) -->
-    <section class="section" id="buy">
-      <div class="wrap product">
-        <figure class="product-shot">
-          <img src="assets/render-mounted.webp" width="1400" height="1000" alt="Smooth sage-green sensor pod seated in a black circular mount.">
-          <figcaption class="art-note">DiscTrace pod in its disc mount. Design rendering.</figcaption>
-        </figure>
-        <h2>The DiscTrace smart tag</h2>
-        <p class="lead">A removable sensor that reads your throw. The app, the AI coach and the simulator come with it, for one price.</p>
-        <p class="price">$89 <small>USD*</small></p>
-        <p class="price-alt">or $126.99 CAD</p>
-        <a class="btn btn--dark" href="/smart-tag#status">See prototype details</a>
-        <ul class="parts">
-          <li>
-            <h3>Smart tag</h3>
-            <p>Goes on your disc and reads your throw. Comes off one disc and goes on the next.</p>
-          </li>
-          <li>
-            <h3>Mobile app*</h3>
-            <p>Your numbers on your phone after a throw.</p>
-          </li>
-          <li>
-            <h3>AI coach*</h3>
-            <p>Looks at your numbers and suggests what to work on next.</p>
-          </li>
-          <li>
-            <h3>Simulator*</h3>
-            <p>Throw into a net and see the projected flight on a virtual course.</p>
-          </li>
-        </ul>
-        <p class="fine-print">* DiscTrace is in development and orders are not open. The smart tag is a prototype in testing. The app, the AI coach and the simulator are planned and not built yet. $89 USD is our target price, not a final one.</p>
-      </div>
-    </section>
-
-    <!-- The planned AI coach and simulator section ("Still down the trail") is left out for now.
-         To bring it back, copy it from this file's history on GitHub (December 2026) and see the "Planned" rules in home.css. -->
-
-    <!-- About us -->
-    <section class="section section--white" id="about">
-      <div class="wrap col stack">
-        <h2>Two friends, one tag, proudly Canadian.</h2>
-        <p class="lead">DiscTrace is a new disc golf technology company based in Canada.</p>
-          <p>A smart tag created for, with, and by disc golfers.</p>
-          <a class="more" href="/founders">Meet the founders</a>
-      </div>
-    </section>
-
-    <!-- Common questions -->
-    <section class="section" id="questions">
-      <div class="wrap col">
-        <h2>Common questions</h2>
-        <div class="faq">
-          <details>
-            <summary>Can I buy it now?</summary>
-            <div class="answer">
-              <p>No. DiscTrace is in development and orders are not open.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Which discs does the tag work with?</summary>
-            <div class="answer">
-              <p>The tag is designed to move from one disc to another. Which discs it fits is still being tested, so we are not promising any yet.</p>
-            </div>
-          </details>
-          <details>
-            <summary>What does the tag measure?</summary>
-            <div class="answer">
-              <p>Today the prototype estimates release speed and spin, and works out an estimate of distance from them.</p>
-              <p>It also estimates release angle. The prototype does not catch every throw yet.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Do I pay extra for the app, the AI coach or the simulator?</summary>
-            <div class="answer">
-              <p>Our plan is no. The target is one price of $89 USD ($126.99 CAD) with all three included.</p>
-              <p>None of them is built yet, and the price is not final.</p>
-            </div>
-          </details>
-          <details>
-            <summary>How does the simulator work?</summary>
-            <div class="answer">
-              <p>It is a concept and is not built yet. The idea is that you throw into a net and the app shows a projected flight on a virtual course.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Which phones does the app work on?</summary>
-            <div class="answer">
-              <p>We plan to support both iOS and Android; there’s no guarantee on which versions of the software yet.</p>
-            </div>
-          </details>
-          <details>
-            <summary>How long does the battery last?</summary>
-            <div class="answer">
-              <p>We plan to make the battery last for around 24 hours of disc golf straight.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Does the tag change how my disc flies?</summary>
-            <div class="answer">
-              <p>We plan to reduce the weight and size to a point where it has a minimal flight impact.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Where do you ship, and how long does it take?</summary>
-            <div class="answer">
-              <p>We still haven’t determined where we will ship, how much it will cost, and how long it will take.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Can I return it?</summary>
-            <div class="answer">
-              <p>We still haven’t determined our return policy and warranties for the product.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section section--forest" id="contact">
-      <div class="wrap col stack">
-        <h2>No question is a bad question</h2>
-        <p class="lead">Want to get in touch with the founders? Send us an email!</p>
-          <!-- CONTACT EMAIL: to change it, edit the address in both places on the next line -->
-          <a class="contact-link" href="mailto:support@disctrace.ca">support@disctrace.ca</a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
+  <section class="compare" id="compare">
     <div class="wrap">
-      <div class="footer-cols">
-        <div>
-          <h2>The tag</h2>
-          <ul>
-            <li><a href="/smart-tag">Smart tag</a></li>
-            <li><a href="/smart-tag#status">Where the prototype is today</a></li>
-            <li><a href="/smart-tag#specs">Specs</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Planned</h2>
-          <ul>
-            <li><a href="/smart-tag#app">The app and AI coach</a></li>
-            <li><a href="/simulator">The simulator plan</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>DiscTrace</h2>
-          <ul>
-            <li><a href="/founders">Founders</a></li>
-            <li><a href="/#questions">Questions</a></li>
-            <li><a href="/#contact">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-note">
-        <a class="logo" href="/" aria-label="DiscTrace home">
-        <img src="assets/logo-mark-light.svg" width="28" height="28" alt="">
-        DiscTrace
-      </a>
-        <p>In development; orders coming soon :)</p>
-        <p>© 2026 DiscTrace. Based in Canada.</p>
+      <h2>Next to the other two</h2>
+      <p class="lead">TechDisc and GameProofer both read more angles. DiscTrace costs about a third as much and works on the discs you own.</p>
+      <table>
+        <colgroup><col><col><col><col></colgroup>
+        <thead><tr><th></th><th scope="col">DiscTrace</th><th scope="col">TechDisc</th><th scope="col">GameProofer eTAG</th></tr></thead>
+        <tbody>
+          <tr class="price"><th scope="row">Price</th><td data-l="DiscTrace">$89 <span>USD</span></td><td data-l="TechDisc">$299.99 <span>USD</span></td><td data-l="GameProofer eTAG">€249</td></tr>
+          <tr><th scope="row">Your own discs</th><td data-l="DiscTrace">Yes. One tag moves between them</td><td data-l="TechDisc">No. The sensor is built into its own disc</td><td data-l="GameProofer eTAG">Yes. Three bases come in the box</td></tr>
+          <tr><th scope="row">Reads</th><td data-l="DiscTrace">Release angle, spin, speed</td><td data-l="TechDisc">Hyzer, nose, launch, wobble, spin, speed</td><td data-l="GameProofer eTAG">Hyzer, nose, launch, wobble, spin, speed</td></tr>
+          <tr><th scope="row">App</th><td data-l="DiscTrace">Included</td><td data-l="TechDisc">Free. Paid plans are $4.99 and $9.99 a month</td><td data-l="GameProofer eTAG">Free</td></tr>
+          <tr><th scope="row">Simulator</th><td data-l="DiscTrace">Included</td><td data-l="TechDisc">In the app. The full set of holes is on a paid plan</td><td data-l="GameProofer eTAG">Works with Link, sold separately</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Rival prices and features checked December 21, 2026.</p>
+    </div>
+  </section>
+
+  <!-- Placeholders. Swap each one for a real video: thumbnail, title, channel and link (see REVIEWS in home/main.js). -->
+  <section class="reviews" id="reviews">
+    <div class="wrap"><h2>Reviews</h2></div>
+    <ul class="reel" tabindex="0" aria-label="Review videos. Drag, or use the arrow keys, to look through them."></ul>
+  </section>
+
+  <section class="questions" id="questions">
+    <div class="wrap split">
+      <h2>Questions</h2>
+      <div>
+        <details open><summary><span>What does it cost?</span></summary><div class="answer"><p>$89 US, or $126.99 Canadian. The app and the simulator are included.</p></div></details>
+        <details><summary><span>Will it fit my disc?</span></summary><div class="answer"><p>It's made for the golf discs you already throw. The tag is 7.2 mm tall and sits in the middle, inside the rim.</p></div></details>
+        <details><summary><span>Does it change how the disc flies?</span></summary><div class="answer"><p>It's designed to change it as little as possible. The tag weighs 3.4 g and sits right in the centre of the disc.</p></div></details>
+        <details><summary><span>Where do I see my numbers?</span></summary><div class="answer"><p>In the DiscTrace app, on iOS and Android. You see your angle, spin and speed, and the AI can review your throw.</p></div></details>
+        <details><summary><span>Can it find a lost disc?</span></summary><div class="answer"><p>No. It reads the throw, and distance is worked out from that. It can't tell you where the disc landed.</p></div></details>
       </div>
     </div>
-  </footer>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="dusk" id="dusk">
+    <img class="scene" src="home/assets/dusk.webp" width="1672" height="941" alt="The same fairway after sunset." loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+    <h2 aria-label="$89"><i>$</i><i>8</i><i>9</i></h2>
+    <img class="scene" src="home/assets/dusk-front.webp" width="1672" height="461" alt="" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+    <div class="offer">
+      <p>One tag for all your discs. App and simulator included.</p>
+      <a class="see" href="mailto:support@disctrace.ca">support@disctrace.ca</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="end">
+      <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="2.5" width="7" height="35" rx="1.4"/><path d="M14 2.5H19.5A17.5 17.5 0 0 1 19.5 37.5H14Z"/></svg>DiscTrace</a>
+      <p>$89 US or $126.99 Canadian</p>
+      <p>Made by <a href="/founders">Hayes and Xavier</a>, two friends in Canada</p>
+    </div>
+    <p class="fine"><b>Not final.</b> DiscTrace is still being developed and isn't on sale yet. Everything on this page is an estimate and can change before launch, including the sizes, weight, price, features and the example throw. The app, AI review and simulator aren't built yet, and the review videos are placeholders. Course and product pictures are AI-generated.</p>
+  </div>
+</footer>
+
+<script type="module" src="home/main.js"></script>
 </body>
 </html>

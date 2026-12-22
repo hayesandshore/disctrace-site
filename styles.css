@@ -127,7 +127,7 @@ a:hover { color: var(--ink); }
 .tile h3 { margin: 1.25rem 0 .5rem; font-weight: 900; font-size: 1.875rem; letter-spacing: -.02em; }
 .tile .more { display: inline-block; margin-top: .75rem; }
 
-/* ---------- Price figures (the home page lays them out in home.css) ---------- */
+/* ---------- Price figures ---------- */
 .price { font-family: var(--sans); font-weight: 900; font-size: clamp(4rem, 8vw, 5.5rem); line-height: 1; letter-spacing: -.04em; }
 .price small { font-size: 1.5rem; letter-spacing: 0; }
 .price-alt { margin: .25rem 0 1rem; font-size: 1.125rem; }
