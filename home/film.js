@@ -10,7 +10,7 @@ import { makeFinish } from './finish.js';
 const THROW = { hyzer: 14, rpm: 940, mph: 52 };
 const PHOTO = { w: 1672, h: 941, cx: 836, horizon: 700, focal: 1300, eye: 1.7 };
 const R = .1053, V = 23.25, FROZEN = .62, SLOPE = .03, LIGHT = '#ffd9a3';    // m, m/s, s after release
-const BEAT = 1.65, HOLD = 1.65;                                             // how long each disc gets when the tag changes discs, and how much running time that adds
+const BEAT = 1.3, HOLD = .8;                                               // how long each disc gets when the tag changes discs, and how much running time that adds
 export const CHAPTERS = [['throw', 0], ['angle', 6.85], ['spin', 10.75], ['speed', 15.95], ['tag', 20.85], ['phone', 35.61 + HOLD]];
 export const LENGTH = 50.2 + HOLD;
 export const SETTLED = { throw: 1.25, angle: 9.65, spin: 14.85, speed: 19.85, tag: 25.2, phone: 50.1 + HOLD };   // a good still of each
@@ -445,7 +445,7 @@ export function mountFilm({ root, canvas, photo, soft, blur, onFrame }) {
     const spot = (x, y, z, o = pose) => project(v3().set(x, y, z).applyMatrix4(o.matrixWorld)), named = ramp(t, 23.2, 23.6) * (1 - ramp(t, 24.8, 25.1));
     // What kind of disc the tag has just clipped onto, in the space under it.
     const kind = k => {
-      const from = 1.12 + k * BEAT, on = out(c, from, from + .22) * (1 - ramp(c, from + 1.02, from + 1.27)); if (on <= 0) return { on: 0, x: 0, y: 0 };
+      const from = 1.08 + k * BEAT, till = from + (k < 2 ? BEAT - .46 : .95), on = out(c, from, from + .18) * (1 - ramp(c, till, till + .22)); if (on <= 0) return { on: 0, x: 0, y: 0 };
       let low = 0; for (let i = 0; i < 24; i++) low = Math.max(low, spot(Math.cos(i * .2618) * R, 0, Math.sin(i * .2618) * R, disc).y);
       return { on, x: spot(0, 0, 0, disc).x, y: low + (tall ? 18 : 24) + 26 * (1 - spring(c, from, 9, 13)) };
     };
