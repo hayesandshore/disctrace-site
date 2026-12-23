@@ -36,7 +36,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 .hero { position: relative; display: flex; flex-direction: column; height: 100svh; min-height: max(600px, 30.5vw + 262px); background: var(--pine); }
 .view { position: relative; flex: 1; overflow: hidden; container-type: size; --w: max(100cqw, 177.68cqh); background: #f3a878; }
 .hero .scene { position: absolute; bottom: 0; left: 50%; width: var(--w); height: auto; max-width: none; transform: translateX(-50%); }
-.hero h1 { position: absolute; inset-inline: 0; bottom: calc(var(--w) * .224); text-align: center; white-space: nowrap; color: var(--white); font-weight: 750; font-size: 11cqw; line-height: .74; letter-spacing: -.032em; }
+.hero h1 { position: absolute; inset-inline: 0; bottom: calc(var(--w) * .224); text-align: center; white-space: nowrap; color: var(--white); font-weight: 750; font-size: 12cqw; line-height: .74; letter-spacing: -.032em; }
 #birds { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hand { position: absolute; right: -1cqw; bottom: -1.2cqw; width: min(39cqw, 76cqh); height: auto; transform-origin: 100% 100%; }
 
