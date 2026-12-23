@@ -36,7 +36,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 .hero { position: relative; display: flex; flex-direction: column; height: 100svh; min-height: max(600px, 30.5vw + 262px); background: var(--pine); }
 .view { position: relative; flex: 1; overflow: hidden; container-type: size; --w: max(100cqw, 177.68cqh); background: #f3a878; }
 .hero .scene { position: absolute; bottom: 0; left: 50%; width: var(--w); height: auto; max-width: none; transform: translateX(-50%); }
-.hero h1 { position: absolute; inset-inline: 0; bottom: calc(var(--w) * .224); text-align: center; white-space: nowrap; color: var(--white); font-weight: 750; font-size: 11cqw; line-height: .74; letter-spacing: -.032em; }
+.hero h1 { position: absolute; inset-inline: 0; bottom: calc(var(--w) * .224); text-align: center; white-space: nowrap; color: var(--white); font-weight: 750; font-size: 12cqw; line-height: .74; letter-spacing: -.032em; }
 #birds { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hand { position: absolute; right: -1cqw; bottom: -1.2cqw; width: min(39cqw, 76cqh); height: auto; transform-origin: 100% 100%; }
 
@@ -56,7 +56,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 @keyframes hold { to { transform: translate(-.5%, -1%) rotate(-.5deg); } }
 .moves .go .hand { animation: reach 1.1s cubic-bezier(.16, 1, .3, 1) .95s backwards, hold 4.2s ease-in-out 2.05s infinite alternate; }
 .hero .foot { position: relative; z-index: 1; flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 32px; padding: 22px var(--gut) 24px; color: var(--white); background: var(--pine); }
-.intro { max-width: 21em; }
+.intro { max-width: 27em; }
 .intro p { font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; line-height: 1.3; text-wrap: balance; }
 .price-line { justify-self: end; text-align: right; font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; line-height: 1.3; }
 .see { flex: none; display: inline-flex; align-items: center; gap: 14px; padding: 17px 26px 18px 30px; border-radius: 99px; background: var(--white); color: var(--pine); font-weight: 700; font-size: 21px; line-height: 1.2; text-decoration: none; }
