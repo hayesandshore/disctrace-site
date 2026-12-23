@@ -10,9 +10,10 @@ import { makeFinish } from './finish.js';
 const THROW = { hyzer: 14, rpm: 940, mph: 52 };
 const PHOTO = { w: 1672, h: 941, cx: 836, horizon: 700, focal: 1300, eye: 1.7 };
 const R = .1053, V = 23.25, FROZEN = .62, SLOPE = .03, LIGHT = '#ffd9a3';    // m, m/s, s after release
-export const CHAPTERS = [['throw', 0], ['angle', 6.85], ['spin', 10.75], ['speed', 15.95], ['tag', 20.85], ['phone', 35.61]];
-export const LENGTH = 50.2;
-export const SETTLED = { throw: 1.25, angle: 9.65, spin: 14.85, speed: 19.85, tag: 25.2, phone: 50.1 };   // a good still of each
+const BEAT = 1.3, HOLD = .8;                                               // how long each disc gets when the tag changes discs, and how much running time that adds
+export const CHAPTERS = [['throw', 0], ['angle', 6.85], ['spin', 10.75], ['speed', 15.95], ['tag', 20.85], ['phone', 35.61 + HOLD]];
+export const LENGTH = 50.2 + HOLD;
+export const SETTLED = { throw: 1.25, angle: 9.65, spin: 14.85, speed: 19.85, tag: 25.2, phone: 50.1 + HOLD };   // a good still of each
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 const ramp = (t, a, b) => { const x = clamp((t - a) / (b - a)); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -61,7 +62,7 @@ const SEND = [[28.7, .75], [30.15, 1], [31.85, .38]], LAND = SEND.map(([a, b]) =
 const GO = 33.7, HIT = 36.3, BASKET = new THREE.Vector3(0, 0, -57.5);       // time starts again, and it goes in
 
 /* Clocks that speed up and slow down, added up once so any moment can be looked up. */
-const DT = 1 / 120, STEPS = Math.ceil(52 / DT), lookup = rate => { const a = new Float64Array(STEPS + 1); for (let i = 0; i < STEPS; i++) a[i + 1] = a[i] + rate((i + .5) * DT) * DT; return t => { const x = clamp(t / DT, 0, STEPS - 1), i = Math.floor(x); return a[i] + (a[i + 1] - a[i]) * (x - i); }; };
+const DT = 1 / 120, STEPS = Math.ceil(54 / DT), lookup = rate => { const a = new Float64Array(STEPS + 1); for (let i = 0; i < STEPS; i++) a[i + 1] = a[i] + rate((i + .5) * DT) * DT; return t => { const x = clamp(t / DT, 0, STEPS - 1), i = Math.floor(x); return a[i] + (a[i + 1] - a[i]) * (x - i); }; };
 const START = .3, FROM_S = .047;                                          // it enters beside the lens
 const lazy = t => t < START ? 0 : .034 * (1 - ramp(t, 1.1, 1.5)), quick = t => ramp(t, .85, 1.5) * (1 - ramp(t, 1.9, 3.15));
 const slowPart = lookup(lazy), quickPart = lookup(quick), K = (FROZEN - FROM_S - slowPart(41)) / quickPart(41);
@@ -74,9 +75,9 @@ const turned = t => 98.4 * flown(t) + shown(t);
 /* Three clocks. The page counts in running time (clock). The film waits while the tag is clipped on, which gives T.
    Then it nearly holds still twice more, to look at the tag and to move it between discs, which gives t, the time everything else is written in. */
 const LEAD = 1.65, started = lookup(c => ramp(c, 1.35, 1.95));
-const warp = lookup(T => (1 - .9304 * ramp(T, 20.5, 21.3) * (1 - ramp(T, 24.8, 25.6))) * (1 - .92 * ramp(T, 29.76, 30.16) * (1 - ramp(T, 32.66, 33.26))));
+const warp = lookup(T => (1 - .9304 * ramp(T, 20.5, 21.3) * (1 - ramp(T, 24.8, 25.6))) * (1 - (2.76 + HOLD) / (3 + HOLD) * ramp(T, 29.76, 30.16) * (1 - ramp(T, 32.66 + HOLD, 33.26 + HOLD))));   // t gains the same however long the hold is
 const SWAP = 29.65;                                                       // T when the tag clicks shut and the discs start to change
-const CLICKS = [.95, SWAP + LEAD, ...[1.2, 2.2, 3.2].map(x => SWAP + LEAD + x)], WEIGHED = 22.12 + LEAD;
+const CLICKS = [.95, SWAP + LEAD, ...[0, 1, 2].map(k => SWAP + LEAD + 1.2 + k * BEAT)], WEIGHED = 22.12 + LEAD;
 const twirl = lookup(T => ramp(T, 22.4, 23.3) * (1 - ramp(T, 24.9, 26))), TWIRL = Math.PI * 2 * 5 / twirl(49);     // whole turns, so the tag ends up facing the same way
 const turnOf = T => turned(warp(T)) + TWIRL * twirl(T), rateOf = T => Math.abs(turnOf(T + .008) - turnOf(T - .008)) / .016;
 
@@ -389,14 +390,14 @@ export function mountFilm({ root, canvas, photo, soft, blur, onFrame }) {
     shell.position.y = a1 * .043; guts.position.y = a2 * .0235; cell.position.y = a3 * .0085; guts.visible = cell.visible = apart > .001;
     stack.rotation.y = Math.PI * 2 * ramp(t, 21.7, 23.5) + .35 * ramp(t, 23.2, 25.1) * (1 - shut); shell.rotation.z = -.16 * a1;
     /* One tag, several discs: it lifts off, the disc slides away, the next one slides in, and it clicks on again. */
-    const c = T - SWAP, [e0, e1, e2] = [0, 1, 2].map(k => ramp(c, .5 + k, 1.1 + k)), lift = [0, 1, 2].reduce((a, k) => a + out(c, .38 + k, .56 + k) - clamp((c - 1.06 - k) / .14) ** 2, 0), float = ramp(T, 20.2, 20.9) * (1 - clamp((T - 21.85) / .27) ** 2), away_ = lead * (1 - ramp(clock, .3, .95) ** .8);
+    const c = T - SWAP, [e0, e1, e2] = [0, 1, 2].map(k => ramp(c, .5 + k * BEAT, 1.1 + k * BEAT)), lift = [0, 1, 2].reduce((a, k) => a + out(c, .38 + k * BEAT, .56 + k * BEAT) - clamp((c - 1.06 - k * BEAT) / .14) ** 2, 0), float = ramp(T, 20.2, 20.9) * (1 - clamp((T - 21.85) / .27) ** 2), away_ = lead * (1 - ramp(clock, .3, .95) ** .8);
     stack.position.y = .024 * lift + .2 * away_ + float * (.017 + .0015 * Math.sin(T * 4)); stack.rotation.x = -.5 * away_; stack.rotation.z = .12 * lift; stack.rotation.y += 2.4 * away_ + Math.PI * 2 * ramp(T, 20.1, 22.1); stack.rotation.x += .16 * float;
     IN.set(1, 0, 0).applyQuaternion(cam.quaternion).applyQuaternion(turnQ.setFromEuler(disc.rotation).invert()).setY(0).normalize().multiplyScalar(tall ? .34 : .4);
-    const mine = c > 2.3 ? 1 - e2 : -e0; OUT.copy(IN).multiplyScalar(mine).applyAxisAngle(UP, -spin.rotation.y); disc.userData.shell.position.copy(OUT); stamps.forEach(m => m.position.copy(OUT)); mount.position.set(OUT.x, -OUT.y, -OUT.z); disc.userData.shell.visible = mount.visible = Math.abs(mine) < .999;
+    const mine = c > .3 + 2 * BEAT ? 1 - e2 : -e0; OUT.copy(IN).multiplyScalar(mine).applyAxisAngle(UP, -spin.rotation.y); disc.userData.shell.position.copy(OUT); stamps.forEach(m => m.position.copy(OUT)); mount.position.set(OUT.x, -OUT.y, -OUT.z); disc.userData.shell.visible = mount.visible = Math.abs(mine) < .999;
     others.forEach((g, k) => { const x = k ? (1 - e1) - e2 : (1 - e0) - e1; g.visible = c > 0 && Math.abs(x) < .999; g.position.set(IN.x * x, -.006, IN.z * x); g.rotation.y = x * 2.5; });
     sensor.material.emissiveIntensity = ramp(t, 23.1, 23.6) * (1 - shut) * (1.6 + .9 * Math.sin(t * 7));
     const lit = ramp(t, SHUT[1] - .05, SHUT[1] + .12) * (1 - ramp(t, GO, GO + .6)); halo.material.opacity = lit * (1 - clamp(lift * 2)) * (.75 + .25 * Math.sin(t * 5)); halo.visible = lit > 0;
-    const swapping = c > -.01 && c < 2.6, slide = [e0, e1, e2].reduce((a, e) => a + e * (1 - e), 0);
+    const swapping = c > -.01 && c < .6 + 2 * BEAT, slide = [e0, e1, e2].reduce((a, e) => a + e * (1 - e), 0);
     pulses.forEach((m, k) => { const x = clamp(t > 27.6 ? (t - SEND[k][0] + .12) / 1.1 : clock > WEIGHED && clock < WEIGHED + 2 ? (clock - WEIGHED - k * .3) / 1.1 
         : k < (swapping ? 1 : 2) ? (since - k * .16) / (swapping ? .5 : .9) : 0); m.visible = x > 0 && x < 1 && t < GO; m.scale.setScalar(mix(.018, .083, out(x, 0, 1))); m.material.opacity = (1 - x) * .95 * (1 - clamp(8 * slide)); });
 
@@ -405,7 +406,7 @@ export function mountFilm({ root, canvas, photo, soft, blur, onFrame }) {
     const a = tall ? (H < 740 ? [.42, .1, .35, -.38, .12] : [.36, .02, .37, -.38, .12]) : [.58, -.02, .72, -.44, .08], b = tall ? (H < 740 ? [.36, .2, .42, -.2, .03] : [.34, .02, .44, -.2, .03]) : [.7, .08, .74, -.22, .02], Q = late ? b : a;
     const land = LAND.map(a => clamp((t - a) / 1.05)), got = land.map(x => 1 - (1 - clamp(x * 1.5)) ** 3), aimed = SEND.map(([a], k) => ramp(t, a - .1, a + .25) * (land[k] > 0 ? 0 : 1)), knock = LAND.reduce((n, a) => { const x = t - a; return n + (x > 0 ? Math.exp(-x * 7) * Math.sin(x * 26) : 0); }, 0);
     phone.group.visible = here > .001; phone.group.position.set((Q[0] - sx) * z * tan * cam.aspect, (mix(-2.4, Q[1], here) - sy) * z * tan - knock * .0022 + Math.sin(t * 1.3) * .0008, -z); phone.group.scale.setScalar(Q[2] * 2 * z * tan / PHONE.h);
-    phone.group.rotation.set(mix(-.6, -.04, here) + knock * .1, Q[3] + (1 - here) * 2.6 + (late ? 0 : .2 * ramp(t, 28.8, 33)) + Math.sin(t * .8) * .04, Q[4] + (1 - here) * .5 + knock * .015); phone.draw(got, land, aimed, ramp(clock, 46.9, 47.7), clamp((clock - 48.5) / .9));
+    phone.group.rotation.set(mix(-.6, -.04, here) + knock * .1, Q[3] + (1 - here) * 2.6 + (late ? 0 : .2 * ramp(t, 28.8, 33)) + Math.sin(t * .8) * .04, Q[4] + (1 - here) * .5 + knock * .015); phone.draw(got, land, aimed, ramp(clock, 46.9 + HOLD, 47.7 + HOLD), clamp((clock - 48.5 - HOLD) / .9));
     phone.group.updateMatrixWorld(true); disc.updateWorldMatrix(true, true);
 
     /* One beam at a time: it shoots out with its number, pours into its row, then lets go of the tag. */
@@ -442,11 +443,18 @@ export function mountFilm({ root, canvas, photo, soft, blur, onFrame }) {
     /* Words that sit in the picture. */
     const carry = heads.map((h, k) => ({ on: h > 0 && h < 1 ? clamp(Math.min((h - .22) * 9, (1 - h) * 7)) : 0, ...project(curve(k, h, v3())) }));
     const spot = (x, y, z, o = pose) => project(v3().set(x, y, z).applyMatrix4(o.matrixWorld)), named = ramp(t, 23.2, 23.6) * (1 - ramp(t, 24.8, 25.1));
+    // What kind of disc the tag has just clipped onto, in the space under it.
+    const kind = k => {
+      const from = 1.08 + k * BEAT, till = from + (k < 2 ? BEAT - .46 : .95), on = out(c, from, from + .18) * (1 - ramp(c, till, till + .22)); if (on <= 0) return { on: 0, x: 0, y: 0 };
+      let low = 0; for (let i = 0; i < 24; i++) low = Math.max(low, spot(Math.cos(i * .2618) * R, 0, Math.sin(i * .2618) * R, disc).y);
+      return { on, x: spot(0, 0, 0, disc).x, y: low + (tall ? 18 : 24) + 26 * (1 - spring(c, from, 9, 13)) };
+    };
     onFrame?.({ t: clock, weighed: out(T, 19.5, 20.7), open, spun: ramp(t, 9.9, 11), sped: clamp((t - 15.4) / 2) ** .6, carry, labels: {
       level: { on: A, ...spot(-R * 1.42, 0, -R * .4) },
       axis: { on: ramp(T, 23.1, 23.5) * (1 - ramp(T, 25.1, 25.4)), ...spot(0, -.085, 0, disc) },
       tick: { on: clamp((laid - 6) * 2) * M, ...spot(-R * 1.15, -.127, gap * .5) },
-      sensor: { on: named, ...spot(0, 0, 0, sensor) }, battery: { on: named, ...spot(.0118, .0022, 0, cell) }
+      sensor: { on: named, ...spot(0, 0, 0, sensor) }, battery: { on: named, ...spot(.0118, .0022, 0, cell) },
+      putter: kind(0), midrange: kind(1), driver: kind(2)
     } });
   }
   /* If frames come slowly, draw fewer pixels rather than drop frames. */

@@ -87,6 +87,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 .label { font-size: 17px; color: #ffe3bb; text-shadow: 0 1px 10px rgb(6 14 8 / .8); }
 .label span { position: absolute; transform: translate(-50%, 0); }
 .label[data-at=level] span { transform: translate(-50%, -135%); }
+.label.kind { font-weight: 750; font-size: clamp(34px, 3.6vw, 56px); line-height: 1; letter-spacing: -.025em; color: var(--white); }
 .label.lead span { transform: translate(104px, -50%); }
 .label.lead::before { content: ""; position: absolute; left: 10px; top: 0; width: 86px; height: 2px; background: currentColor; }
 .carry b { font-size: 24px; color: #ffe3bb; text-shadow: 0 1px 12px rgb(6 14 8 / .7); }
