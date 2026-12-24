@@ -19,7 +19,7 @@ The home page (December 2026) has its own look, its own files in `home/`, and us
 ## The home page
 
 - **Wording.** It is written as if DiscTrace is launching. The "Not final." note at the very bottom says what is not true yet: it is not on sale, every figure is an estimate, the app, AI review and simulator are not built, the review videos are placeholders, and the pictures are AI-generated. Keep that note until each part is true.
-- **Price.** `$89` is in the bar under the top picture, the comparison table, the first question, and the ending.
+- **Price.** `$149` is in the bar under the top picture, the comparison table, the first question, and the ending.
 - **Tag sizes.** 3.4 g, 25 mm and 7.2 mm are the plan for version 2 of the tag, not the prototype. They are in `index.html` and drawn to scale in `home/tag3d.js` (`TAG`).
 - **Review videos.** Placeholders. Replace the `REVIEWS` list in `home/main.js` with real videos.
 - **Comparison table.** Rival prices and features have a "checked" date under the table. Check them again and change the date.
@@ -41,7 +41,7 @@ The home page (December 2026) has its own look, its own files in `home/`, and us
 The smart tag, simulator and founders pages say what is true today: one prototype is being tested, orders are not open, and the app, the AI coach and the simulator are planned.
 
 - **Buttons.** There is no buy button. The header button and the large buttons go to "Where the prototype is today" on `smart-tag.html` (`#status`). Keep that section current: it is dated in its first line.
-- **Price.** `$89 USD ($126.99 CAD)` is in the "Target price" row at the top of `smart-tag.html` and in an answer under Simulator questions (`simulator.html`).
+- **Price.** `$149 USD ($212.99 CAD)` is in the "Target price" row at the top of `smart-tag.html` and in an answer under Simulator questions (`simulator.html`).
 - **What the tag measures.** The pages say the prototype estimates release speed, spin and (since 7 December 2026) release angle, and that distance is an estimate. Change these only when testing supports it.
 - **Simulator.** Described as a concept. The page asks visitors not to throw indoors, because no net or room setup has been tested.
 - **Field notes and field log.** "Where the prototype is today" on `smart-tag.html` is dated in its first line. When the prototype, the testing or the app changes, update it and the date.
