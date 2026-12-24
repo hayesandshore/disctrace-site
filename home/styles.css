@@ -112,8 +112,6 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decor
 /* The tag */
 .tag { background: #f8ab6e; }
 .pin { position: relative; height: 100svh; min-height: 370px; overflow: hidden; }
-.moves .tag.live:not(.done) { height: 290svh; }
-.tag.live .pin { position: sticky; top: 0; }
 .pin h2 { position: absolute; z-index: 1; inset-inline: var(--gut); top: clamp(24px, 8svh, 88px); text-align: center; font-size: clamp(34px, min(6.4vw, 11svh), 112px); line-height: .94; }
 .pin h2 span { display: block; }
 .pin canvas, .lines { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -1,5 +1,5 @@
-// The tag section: scroll, and the tag clips into the disc, then the disc comes apart so you can see how it sits.
-// It plays once and never backwards. After the end it stays there, swaying a little, however you scroll. Same shapes as the film, in real metres.
+// The tag section: the tag clips into the disc, then the disc comes apart so you can see how it sits.
+// It plays by itself, once, when it comes into view, and then stays finished, swaying a little. Scrolling never moves it. Same shapes as the film, in real metres.
 import * as THREE from 'three';
 import { DISC, POD, PLATE } from './profile.js';
 import { discProfile, makeDisc, skyLight } from './disc3d.js';
@@ -41,7 +41,7 @@ export function mountTag(section, photo) {
   const lamp = (color, power, x, y, z, shadow) => { const l = new THREE.DirectionalLight(color, power); l.position.set(x, y, z).setLength(.7); scene.add(l, l.target); if (shadow) { l.castShadow = true; l.shadow.mapSize.set(2048, 2048); Object.assign(l.shadow.camera, { left: -.15, right: .15, top: .15, bottom: -.15, near: .2, far: 1.3 }); l.shadow.bias = -.0004; l.shadow.normalBias = .0006; l.shadow.radius = 6; } return l; };
   const sun = lamp('#fff3e4', 2.7, -2.2, 2.6, 4, true); lamp('#ffb27a', 1.1, 4, -1, 2); lamp('#eaf1ff', 1.7, -1.5, -4, 3);
 
-  let W = 1, H = 1, p = 0, raf = 0, prev = 0, clock = 0, seen = false, best = 0, done = false, idle = 0, touching = false, wheeled = -1e4;
+  let W = 1, H = 1, p = 0, raf = 0, prev = 0, clock = 0, seen = false, playing = false;
   const v = new THREE.Vector3(), on = (x, y, z = 0) => { v.set(x, y, z); disc.localToWorld(v).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
   function resize() { W = stage.clientWidth; H = stage.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(4.2e6 / (W * H)))); renderer.setSize(W, H, false); camera.aspect = W / H; lines.setAttribute('viewBox', `0 0 ${W} ${H}`); }
 
@@ -74,37 +74,23 @@ export function mountTag(section, photo) {
     [told[2], told[0], told[1]].forEach((t, i) => { facts[i].style.opacity = t; facts[i].style.transform = `translateY(${(1 - t) * 18}px)`; });
   }
 
-  // It only ever goes forward: scrolling back up leaves it where it got to. Near the end it finishes by itself.
-  const goal = (dt = 0) => {
-    if (calm.matches || done) return 1;
-    const box = section.getBoundingClientRect(); best = Math.max(best, clamp(-box.top / Math.max(1, box.height - H)));
-    if (best > .7) best += dt * .34;
-    if (best > .985) { done = true; settle(); }
-    return done ? 1 : best;
-  };
-  // Once it has finished there is nothing left to scroll through, so take that room away without moving what's on screen.
-  function fold() {
-    if (!done || touching || section.classList.contains('done')) return;
-    const root = document.documentElement, before = stage.getBoundingClientRect().top; root.style.overflowAnchor = 'none';
-    section.classList.add('done'); scrollBy({ top: stage.getBoundingClientRect().top - before, behavior: 'instant' });
-    requestAnimationFrame(() => { root.style.overflowAnchor = ''; });
-  }
-  const settle = () => { clearTimeout(idle); if (!section.classList.contains('done')) idle = setTimeout(fold, 160); };
-  // On a wheel or trackpad it can go as soon as the disc is out of sight, so scrolling straight back up doesn't get stuck on it.
-  const slip = () => { if (done && performance.now() - wheeled < 120 && stage.getBoundingClientRect().bottom < 0) fold(); };
+  const LASTS = 5.2;                                                         // seconds from floating tag to finished picture
   function frame(ms) {
-    const dt = Math.min(.1, (ms - prev) / 1000), to = goal(dt); prev = ms; clock += dt;
-    p = Math.abs(to - p) < .0004 ? to : mix(p, to, 1 - Math.exp(-dt * 9)); render(p);
-    raf = seen && !calm.matches && (p !== to || p < .3 || p > .7) ? requestAnimationFrame(frame) : 0;          // it floats before it is clipped in, and sways at the end
+    const dt = Math.min(.25, (ms - prev) / 1000); prev = ms; clock += dt;
+    if (playing) p = Math.min(1, p + dt / LASTS);
+    render(p); raf = seen && !calm.matches ? requestAnimationFrame(frame) : 0;     // it floats before it is clipped in, and sways at the end
   }
-  const wake = () => { if (!raf && seen) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
-  // The margin keeps it from drawing while it only waits under the film.
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); else if (goal() === 1) p = 1; }, { rootMargin: '-2% 0px' }).observe(section);
-  addEventListener('scroll', () => { goal(); wake(); slip(); settle(); }, { passive: true });
-  addEventListener('wheel', () => { wheeled = performance.now(); }, { passive: true });
-  addEventListener('touchstart', () => { touching = true; }, { passive: true });
-  for (const end of ['touchend', 'touchcancel']) addEventListener(end, e => { touching = e.touches.length > 0; settle(); }, { passive: true });
-  new ResizeObserver(() => { resize(); p = goal(); render(p); }).observe(stage);
-  section.classList.add('live'); resize(); p = goal(); render(p);
+  const wake = () => { if (!raf && seen && !calm.matches) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
+  // It starts once most of it is on screen. Going past it, or leaving it partway, finishes it, so coming back always finds the end.
+  new IntersectionObserver(entries => {
+    const e = entries.at(-1); seen = e.isIntersecting;
+    if (e.intersectionRatio >= .6) playing = true;
+    if (!seen && (playing || e.boundingClientRect.top < 0)) { playing = true; p = 1; render(p); }
+    wake();
+  }, { threshold: [0, .6] }).observe(section);
+  calm.addEventListener('change', () => { if (calm.matches) p = 1; render(p); wake(); });
+  new ResizeObserver(() => { resize(); render(p); }).observe(stage);
+  if (calm.matches) p = 1;
+  section.classList.add('live'); resize(); render(p);
   return { at(x) { seen = false; cancelAnimationFrame(raf); raf = 0; render(x); } };
 }
