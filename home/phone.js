@@ -33,6 +33,7 @@ export function makePhone(throwData) {
   for (const [a, b] of [[-.0065, .0065], [-.0065, -.0065], [.0065, 0]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(.0052, .0055, .0018, 40), lens); l.rotation.x = Math.PI / 2; l.position.set(.0155 + a, .054 + b, -PHONE.d - .0012); g.add(l); }
   g.add(body, screen, glass);
 
+  const french = document.documentElement.lang === 'fr-CA';
   const font = (px, w = 700) => { x.font = `${w} ${px}px "National Park", "Trebuchet MS", sans-serif`; };
   let was = '';
   const blend = (a, b, k) => { const n = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), p = n(a), q = n(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * k)).join(' ')})`; };
@@ -43,8 +44,8 @@ export function makePhone(throwData) {
     const key = [...got, ...land, ...aimed, ask, tap].map(v => v.toFixed(3)).join(); if (key === was) return; was = key;
     x.fillStyle = '#f7f4ef'; x.fillRect(0, 0, W, H);
     x.fillStyle = '#111'; x.beginPath(); x.roundRect(W / 2 - 88, 26, 176, 48, 24); x.fill();
-    x.fillStyle = INK; x.textBaseline = 'alphabetic'; font(66, 750); x.fillText('Your throw', 48, 190);
-    const rows = [['Angle', `${Math.round(throwData.hyzer * got[0])}°`, 'hyzer'], ['Spin', `${Math.round(throwData.rpm * got[1])}`, 'rpm'], ['Speed', `${Math.round(throwData.mph * got[2])}`, 'mph']];
+    x.fillStyle = INK; x.textBaseline = 'alphabetic'; font(66, 750); x.fillText(french ? 'Votre lancer' : 'Your throw', 48, 190);
+    const rows = [['Angle', `${Math.round(throwData.hyzer * got[0])}°`, 'hyzer'], [french ? 'Rotation' : 'Spin', `${Math.round(throwData.rpm * got[1])}`, 'rpm'], [french ? 'Vitesse' : 'Speed', `${Math.round(throwData.mph * got[2])}`, 'mph']];
     rows.forEach(([name, num, unit], i) => {
       const y = mix(250, 236, ask) + i * mix(372, 312, ask), on = got[i], base = y + mix(232, 206, ask), under = y + mix(296, 262, ask);
       // The row floods with colour from where the beam lands, then drains back to paper.
@@ -57,8 +58,8 @@ export function makePhone(throwData) {
       if (on <= 0) { x.globalAlpha = .14; x.beginPath(); x.roundRect(48, y + 150, 230, 96, 20); x.fill(); x.globalAlpha = 1; return; }
       font(mix(158, 142, ask), 750); x.letterSpacing = '-6px'; x.fillText(num, 42, base); const w = x.measureText(num).width; x.letterSpacing = '0px';
       font(42, 650); if (i) x.fillText(unit, 56 + w, base); else x.fillText(unit, 48, under);
-      if (i === 1) { x.globalAlpha = .7; font(34, 550); x.fillText('Almost 16 turns a second', 48, under); x.globalAlpha = 1; }
-      if (i === 2) { x.globalAlpha = .7; font(34, 550); x.fillText('As it left your hand', 48, under); x.globalAlpha = 1; }
+      if (i === 1) { x.globalAlpha = .7; font(34, 550); x.fillText(french ? 'Près de 16 tours par seconde' : 'Almost 16 turns a second', 48, under); x.globalAlpha = 1; }
+      if (i === 2) { x.globalAlpha = .7; font(34, 550); x.fillText(french ? 'Au lâcher' : 'As it left your hand', 48, under); x.globalAlpha = 1; }
       x.save(); x.lineCap = 'round';
       if (i === 0) {                                                       // the disc from behind, and level
         x.translate(W - 190, y + mix(178, 158, ask)); x.strokeStyle = ink; x.globalAlpha = .3; x.lineWidth = 4; x.setLineDash([4, 13]); x.beginPath(); x.moveTo(-146, 0); x.lineTo(146, 0); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
@@ -76,8 +77,8 @@ export function makePhone(throwData) {
       x.save(); x.translate(W / 2, mix(H + 110, 1276, ask)); x.scale(1 - .05 * push, 1 - .05 * push);
       x.beginPath(); x.roundRect(-bw / 2, -bh / 2, bw, bh, 46); x.fillStyle = blend(BLUE, '#1f6aa6', push); x.fill(); x.clip();
       if (tap > .15 && tap < 1) { const r = (tap - .15) / .85; x.globalAlpha = .4 * (1 - r); x.fillStyle = '#fff'; x.beginPath(); x.arc(0, 0, 40 + 330 * r, 0, 7); x.fill(); x.globalAlpha = 1; }
-      font(66, 750); const label = 'Review throw', w = x.measureText(label).width, left = -(w + 112) / 2;
-      x.fillStyle = '#fff'; x.beginPath(); x.roundRect(left, -36, 88, 72, 20); x.fill(); x.fillStyle = BLUE; font(46, 750); x.textAlign = 'center'; x.fillText('AI', left + 44, 16); x.textAlign = 'left';
+      font(66, 750); const label = french ? 'Analyser' : 'Review throw', w = x.measureText(label).width, left = -(w + 112) / 2;
+      x.fillStyle = '#fff'; x.beginPath(); x.roundRect(left, -36, 88, 72, 20); x.fill(); x.fillStyle = BLUE; font(46, 750); x.textAlign = 'center'; x.fillText(french ? 'IA' : 'AI', left + 44, 16); x.textAlign = 'left';
       x.fillStyle = '#fff'; font(66, 750); x.fillText(label, left + 112, 23); x.restore();
     }
     tex.needsUpdate = true;
