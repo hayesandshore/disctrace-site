@@ -6,6 +6,9 @@ const picture = src => new Promise((ok, no) => { const i = new Image(); i.onload
 
 export async function mountHow(section) {
   const stage = section.querySelector('.stage'), $ = s => section.querySelector(s), all = s => [...section.querySelectorAll(s)];
+  const french = document.documentElement.lang === 'fr-CA';
+  const playLabels = french ? { again: 'Rejouer', pause: 'Pause', play: 'Lecture' }
+                            : { again: 'Play it again', pause: 'Pause', play: 'Play' };
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const [photo, soft, blur] = await Promise.all([picture('home/assets/fairway.webp'), picture('home/assets/fairway-soft.webp'), picture('home/assets/fairway-blur.webp'), document.fonts.ready]);
   const says = all('[data-from]').map(el => ({ el, from: +el.dataset.from, to: +el.dataset.to })), nums = all('.num b'), chips = all('.carry b'), labels = Object.fromEntries(all('.label').map(el => [el.dataset.at, el]));
@@ -14,7 +17,7 @@ export async function mountHow(section) {
     root: stage, canvas: $('canvas'), photo, soft, blur,
     onFrame(f) {
       for (const s of says) { const on = f.t >= s.from && f.t < s.to; if (s.on !== on) { s.on = on; s.el.classList.toggle('on', on); } }
-      [14 * f.open, 940 * f.spun, 52 * f.sped, 3.4 * f.weighed].forEach((v, i) => { const x = i === 3 ? v.toFixed(1) : String(Math.round(v)); if (nums[i].textContent !== x) nums[i].textContent = x; });
+      [14 * f.open, 940 * f.spun, 52 * f.sped, 3.4 * f.weighed].forEach((v, i) => { const x = i === 3 ? v.toFixed(1).replace('.', french ? ',' : '.') : String(Math.round(v)); if (nums[i].textContent !== x) nums[i].textContent = x; });
       f.carry.forEach((c, i) => { chips[i].style.opacity = c.on; if (c.on) chips[i].style.transform = `translate(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px) translate(-50%,-150%)`; });
       for (const [k, el] of Object.entries(labels)) { const l = f.labels[k]; el.style.opacity = l.on; if (l.on > 0) el.style.transform = `translate(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px)`; }
       picks.forEach((b, i) => { const a = CHAPTERS[i][1]; b.style.setProperty('--done', clamp((f.t - a) / (ends[i] - a)).toFixed(3)); const on = f.t >= a && f.t < ends[i] || (i === picks.length - 1 && f.t >= LENGTH); if (b.on !== on) { b.on = on; on ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); } });
@@ -22,7 +25,7 @@ export async function mountHow(section) {
   });
 
   let t = 0, playing = !calm.matches, seen = false, raf = 0, prev = 0;
-  const label = () => { const s = t >= LENGTH ? 'again' : playing ? 'pause' : 'play'; play.dataset.state = s; play.setAttribute('aria-label', { again: 'Play it again', pause: 'Pause', play: 'Play' }[s]); };
+  const label = () => { const s = t >= LENGTH ? 'again' : playing ? 'pause' : 'play'; play.dataset.state = s; play.setAttribute('aria-label', playLabels[s]); };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
   function frame(ms) {
     raf = requestAnimationFrame(frame);

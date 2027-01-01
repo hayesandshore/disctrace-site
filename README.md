@@ -1,14 +1,38 @@
 # DiscTrace website
 
-A static site: four pages and no build step. Edit a file, push it, and it is live.
+GitHub Pages publishes the root of `main` to [disctrace.ca](https://disctrace.ca/). The site is static and has no build step.
 
-The home page (December 2026) has its own look, its own files in `home/`, and uses JavaScript for its animations. The other three pages are still in the earlier nature theme, share `styles.css`, and use no JavaScript.
+## Restore the site from before the policy update
+
+Either maintainer with write access can do this in GitHub. There is no separate login or recovery tool.
+
+1. Open [the merged website-policies pull request](https://github.com/hayesandshore/disctrace-site/pulls?q=is%3Apr+is%3Amerged+head%3Awebsite-policies). If the branch was renamed, look in **Pull requests → Closed** for **DiscTrace policies and prelaunch update**.
+2. On **Conversation**, find the purple merge entry near the bottom and click **Revert**. Check that the base is `main`, then click **Create pull request**.
+3. Review **Files changed** to make sure later work is safe. Choose **Merge pull request** and **Confirm merge**. Check [Pages deployment](https://github.com/hayesandshore/disctrace-site/actions) and refresh the site after it finishes. The original page has a Reviews link on desktop and a large $149 at dusk.
+
+If the original pull request is still open, close it without merging to keep the live site as it was. If GitHub cannot revert automatically, [the original files at 01d7d32](https://github.com/hayesandshore/disctrace-site/tree/01d7d32532097484e5a3e6b3452f999a2001e84c) are available under **Code → Download ZIP**. For conflicts, ask a maintainer to revert the merge on a new branch, keeping unrelated changes. Avoid replacing later work with the entire old snapshot.
+
+## Website policies
+
+The homepage and each policy have English and Canadian French versions. Keep both versions in sync. The three original detail pages are in English. Privacy, cookie and terms links appear in every footer.
+
+| English | Français |
+| --- | --- |
+| [Home](index.html) | [Accueil](fr.html) |
+| [Cookie policy](cookies.html) | [Politique sur les témoins](temoins.html) |
+| [Privacy policy](privacy.html) | [Politique de confidentialité](confidentialite.html) |
+| [Website terms](terms.html) | [Conditions d’utilisation](conditions.html) |
+
+The pages use native HTML disclosures. `policy/expand.js` adds the optional expand-all button. Fonts, scripts and images load locally. No analytics, consent cookies, third-party embeds or provider scripts are enabled.
+
+Keep the notices accurate if you change hosting, mailboxes, forms, checkout or the app. Before adding optional tracking, review the actual data flows, disclose the providers and retention, and test blocking, refusal and withdrawal. Confirm the privacy contact and mailbox practices with the team and review legal requirements for each market.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Homepage |
+| `index.html`, `fr.html` | Homepages |
+| `policy/` | Policy styles, disclosure controls, shared fonts and licences |
 | `smart-tag.html` | Smart tag details |
 | `simulator.html` | Simulator details |
 | `founders.html` | Who is building DiscTrace and why |
@@ -18,17 +42,16 @@ The home page (December 2026) has its own look, its own files in `home/`, and us
 
 ## The home page
 
-- **Wording.** It is written as if DiscTrace is launching. The "Not final." note at the very bottom says what is not true yet: it is not on sale, every figure is an estimate, the app, AI review and simulator are not built, the review videos are placeholders, and the pictures are AI-generated. Keep that note until each part is true.
-- **Price.** `$149` is in the bar under the top picture, the comparison table, the first question, and the ending.
-- **Tag sizes.** 3.4 g, 25 mm and 7.2 mm are the plan for version 2 of the tag, not the prototype. They are in `index.html` and drawn to scale in `home/tag3d.js` (`TAG`).
-- **Review videos.** Placeholders. Replace the `REVIEWS` list in `home/main.js` with real videos.
-- **Comparison table.** Rival prices and features have a "checked" date under the table. Check them again and change the date.
-- **Email.** `support@disctrace.ca` is in the ending, once in the link and once in the text.
+- **Wording.** The tag is a prototype. Label examples and plans beside the relevant feature. Keep the status at the bottom up to date.
+- **Price.** US$149 and CA$212.99 are estimates in the hero and first question. Check both languages before updating them.
+- **Tag sizes.** 3.4 g, 25 mm and 7.2 mm are design targets for version 2, drawn to scale in `home/tag3d.js`.
+- **Reviews and comparisons.** The placeholder carousel and comparison table were removed. Bring them back only with actual reviews, permission to use them, and current evidence for the claims.
+- **Email.** Search the HTML files for `support@disctrace.ca` if the contact changes.
 
 | File in `home/` | What it does |
 | --- | --- |
 | `styles.css` | All of the home page's styles |
-| `main.js` | Top picture, review videos, questions, and loading the rest |
+| `main.js` | Top picture, questions, and loading the rest |
 | `birds.js` | The birds behind the headline |
 | `how.js`, `film.js`, `phone.js`, `basket.js`, `finish.js` | The "How it works" animation: player, film, phone screen, basket, and picture finish |
 | `tag3d.js`, `disc3d.js`, `profile.js` | The 3D disc in "It rides under the disc", and the disc and tag shapes |
@@ -48,7 +71,6 @@ The smart tag, simulator and founders pages say what is true today: one prototyp
 - **Graphics.** The app screen, the simulator drawing and the course map carry a line under them saying they are concepts. No picture on the site is a photo of the tag.
 - **Product renders.** The pictures named `render-*.webp` are computer renders made from the hardware CAD file (the pod and its mount are the real design; the disc, grass, sky and trees are made up). Each one has "Design rendering." in the line under it. Keep that line until they are replaced by real photos.
 - **Placeholders.** Search for `Placeholder:` to find every spot that still needs a real fact (specs, shipping, returns, supported phones, your story and founder bios). Each one shows on the page as a dashed yellow tag. Replace the whole `<span class="ph">…</span>` with your text. On `founders.html` the larger dashed boxes mark where photos go: replace each `<div class="photo-ph">…</div>` with an `<img>` tag.
-- **Contact email.** Set to `support@disctrace.ca` on `founders.html` and in the ending of `index.html`. To change it, edit the address in both places (the `mailto:` link and the visible text).
 - **Hidden from search engines.** Every page has a `noindex` line near the top, marked with a comment. Delete it on launch day.
 
 ## Page addresses
@@ -101,7 +123,7 @@ The app screen graphic (`assets/app-concept.svg`) shows `00` for every number on
 
 Upload the whole folder, keeping the structure, to any static host (Netlify, Cloudflare Pages, GitHub Pages or ordinary web hosting). `index.html` must sit at the top level. The `.claude` folder is only for local previewing and does not need to be uploaded.
 
-The site loads its fonts free from Google Fonts: Libre Franklin (headings, buttons, labels) and Source Serif 4 (body text). The home page uses a third, National Park. If they are ever unavailable, the pages fall back to the visitor's system fonts.
+National Park, Libre Franklin and Source Serif 4 are served from `policy/fonts/` with their SIL Open Font Licences. The font declarations are in `policy/fonts.css`.
 
 ## Colours
 

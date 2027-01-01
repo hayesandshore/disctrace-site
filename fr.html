@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hidden from search engines until launch day. Delete the next line on every page then. -->
+<meta name="robots" content="noindex">
+<title>DiscTrace | À vous de jouer</title>
+<meta name="description" content="Nous testons un capteur qui estime l’angle de sortie, la rotation et la vitesse.">
+<meta property="og:title" content="DiscTrace | À vous de jouer">
+<meta property="og:description" content="Nous testons un capteur qui estime l’angle de sortie, la rotation et la vitesse.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/policy/fonts.css">
+<link rel="stylesheet" href="home/styles.css?policies=1">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("moves");</script>
+<script type="importmap">{"imports":{"three":"./home/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="2.5" width="7" height="35" rx="1.4"/><path d="M14 2.5H19.5A17.5 17.5 0 0 1 19.5 37.5H14Z"/></svg>DiscTrace</a>
+  <nav aria-label="Navigation principale">
+    <a href="#how">Fonctionnement</a>
+    <a href="#tag">Le capteur</a>
+    <a href="#questions">Questions</a>
+    <a href="#contact">Contact</a>
+    <a class="language" href="/" aria-label="English" lang="en">EN</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="view" id="view">
+      <div class="world">
+      <img class="scene" id="fairway" src="home/assets/fairway.webp" width="1672" height="941" alt="Vue depuis une aire de départ en béton vers un panier au coucher du soleil.">
+      <canvas id="birds" aria-hidden="true"></canvas>
+      <h1>À vous de <span>jouer.</span></h1>
+      <img class="scene front" src="home/assets/fairway-front.webp" width="1672" height="461" alt="">
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="intro">
+        <p>Nous testons un capteur qui estime l’angle de sortie, la rotation et la vitesse.</p>
+      </div>
+      <a class="see" href="/smart-tag#status">Voir le prototype (en anglais)<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></a>
+      <p class="price-line">149 $ US · 212,99 $ CA<small>Prix estimés. Aucune commande.</small></p>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="shade"></div>
+      <h2>Fonctionnement <span>Animation conceptuelle · Exemple de lancer</span></h2>
+      <p class="label" data-at="level" aria-hidden="true"><span>À niveau</span></p>
+      <p class="label" data-at="tick" aria-hidden="true"><span>1/100 de seconde</span></p>
+      <p class="label lead" data-at="axis" aria-hidden="true"><span>Axe de rotation</span></p>
+      <p class="label lead" data-at="sensor" aria-hidden="true"><span>Capteurs de mouvement</span></p>
+      <p class="label lead" data-at="battery" aria-hidden="true"><span>Pile</span></p>
+      <p class="label kind" data-at="putter" aria-hidden="true"><span>Approche</span></p>
+      <p class="label kind" data-at="midrange" aria-hidden="true"><span>Mi-distance</span></p>
+      <p class="label kind" data-at="driver" aria-hidden="true"><span>Distance</span></p>
+      <div class="carry" aria-hidden="true"><b>14°</b><b>940 rpm</b><b>52 mph</b></div>
+      <div class="tell">
+        <article class="extra" data-from="0.15" data-to="2.25"><h3>Fixez le capteur</h3><p>Nous testons une fixation qui s’accroche sous le disque.</p></article>
+        <article class="extra" data-from="2.45" data-to="4.25"><h3>Lancez le disque</h3><p>Comme d’habitude.</p></article>
+        <article class="extra" data-from="4.4" data-to="6.85"><h3>Au moment du lâcher</h3><p>L’angle, la rotation et la vitesse à la sortie de la main influencent la trajectoire.</p></article>
+        <article data-from="7.15" data-to="10.65"><h3>Angle</h3><p class="num"><b>14</b>°</p><p>L’inclinaison au lâcher. Ce lancer incliné de revers de la main droite finit à gauche.</p></article>
+        <article data-from="11.05" data-to="15.85"><h3>Rotation</h3><p class="num"><b>940</b> <small>rpm</small></p><p>La rotation stabilise le disque en vol et l’aide à garder sa trajectoire.</p></article>
+        <article data-from="16.35" data-to="20.65"><h3>Vitesse</h3><p class="num"><b>52</b> <small>mph</small></p><p>La vitesse du disque au lâcher influe sur la distance parcourue.</p></article>
+        <article data-from="21.05" data-to="23.85"><h3>Masse visée</h3><p class="num"><b>3,4</b> <small>g</small></p><p>Moins qu’une feuille de papier.</p></article>
+        <article data-from="24" data-to="27.7"><h3>Au centre</h3><p>La fixation se trouve au centre du disque. Nous étudions son effet sur le vol.</p></article>
+        <article data-from="27.95" data-to="31.16"><h3>À l’intérieur</h3><p>Les capteurs détectent le mouvement et une puce le traduit en chiffres.</p></article>
+        <article data-from="31.36" data-to="35.96"><h3>Un capteur, plusieurs disques</h3><p>Nous testons la compatibilité du capteur avec différents disques.</p></article>
+        <article data-from="36.71" data-to="42.56"><h3>Application à l’étude</h3><p>L’angle, la rotation et la vitesse, chacun à sa place.</p></article>
+        <article class="extra" data-from="43.11" data-to="45.36"><h3>À vous de lancer</h3></article>
+        <article data-from="46.11" data-to="99"><h3>À vous de jouer</h3><p>Nous prévoyons une analyse du lancer par IA. L’application est encore à l’étude.</p></article>
+      </div>
+      <div class="bar">
+        <button type="button" class="play" data-state="play" aria-label="Lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/><path class="i-again" d="M12 5V1.6L6.6 6 12 10.4V7.2a5.4 5.4 0 1 1-5.4 5.4H4.4A7.6 7.6 0 1 0 12 5z"/></svg></button>
+        <div class="parts" role="group" aria-label="Chapitres de l’animation">
+          <button type="button">Lancer</button><button type="button">Angle</button><button type="button">Rotation</button><button type="button">Vitesse</button><button type="button">Capteur</button><button type="button">Appli</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tag" id="tag">
+    <div class="pin">
+      <h2>Sous le disque <span>Dimensions visées</span></h2>
+      <canvas aria-hidden="true"></canvas>
+      <svg class="lines" aria-hidden="true"></svg>
+      <figure class="cut"><svg id="cut" role="img" aria-label="Coupe du disque à l’échelle, avec le capteur à l’intérieur du rebord."></svg></figure>
+      <ul class="facts">
+        <li><b>3,4 g</b>de masse</li>
+        <li><b>25 mm</b>de diamètre</li>
+        <li><b>7,2 mm</b>de hauteur</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="questions" id="questions">
+    <div class="wrap split">
+      <h2>Questions</h2>
+      <div>
+        <details open><summary><span>Quel est le prix?</span></summary><div class="answer"><p>Nous estimons le prix à 149 $ US ou 212,99 $ CA. Les commandes sont fermées. Le prix définitif, la date de lancement et le contenu de l’offre restent à confirmer.</p></div></details>
+        <details><summary><span>Le capteur convient-il à mon disque?</span></summary><div class="answer"><p>Nous testons la compatibilité. Le modèle illustré se fixe au centre du disque, à l’intérieur du rebord.</p></div></details>
+        <details><summary><span>Le capteur modifie-t-il le vol du disque?</span></summary><div class="answer"><p>Nous étudions l’effet sur le vol. Nous visons une masse de 3,4 g au centre du disque.</p></div></details>
+        <details><summary><span>Où puis-je voir mes données?</span></summary><div class="answer"><p>Pour le moment, le prototype affiche des estimations sur une page d’essai. Il peut manquer des lancers. L’application et l’analyse par IA sont prévues.</p></div></details>
+        <details><summary><span>Peut-il retrouver un disque perdu?</span></summary><div class="answer"><p>Nous étudions un localisateur à courte portée. Il n’est pas encore disponible.</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="dusk" id="dusk">
+    <img class="scene" src="home/assets/dusk.webp" width="1672" height="941" alt="La même allée après le coucher du soleil." loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+    <h2><i>À</i> <i>l’essai</i></h2>
+    <img class="scene" src="home/assets/dusk-front.webp" width="1672" height="461" alt="" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+    <div class="offer">
+      <p>Une question sur le prototype?</p>
+      <a class="see" href="mailto:support@disctrace.ca">support@disctrace.ca</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="end">
+      <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="2.5" width="7" height="35" rx="1.4"/><path d="M14 2.5H19.5A17.5 17.5 0 0 1 19.5 37.5H14Z"/></svg>DiscTrace</a>
+      <nav class="policy-links" aria-label="Politiques du site">
+        <a href="/temoins">Politique sur les témoins</a>
+        <a href="/confidentialite">Confidentialité</a>
+        <a href="/conditions">Conditions d’utilisation</a>
+      </nav>
+      <p>Créé par <a href="/founders">Hayes et Xavier</a>, deux amis au Canada</p>
+    </div>
+    <p class="fine"><b>Prototype à l’essai.</b> Les commandes sont fermées. Les prix, les dimensions et la masse sont des estimations. L’application, le localisateur, l’analyse par IA et le simulateur sont prévus. Le lancer est un exemple. Les images du parcours et du produit sont générées par IA.</p>
+  </div>
+</footer>
+
+<script type="module" src="home/main.js?policies=1"></script>
+</body>
+</html>
